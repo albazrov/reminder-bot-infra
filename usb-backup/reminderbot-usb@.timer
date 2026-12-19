@@ -1,0 +1,10 @@
+[Unit]
+Description=Save %i prod on USB at 03:17 and 15:17 Berlin time
+
+[Timer]
+OnCalendar=*-*-* 03,15:17:00 Europe/Berlin
+Persistent=yes
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target

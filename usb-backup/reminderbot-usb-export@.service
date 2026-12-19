@@ -1,0 +1,26 @@
+[Unit]
+Description=Export a live local prod snapshot to the backup account
+
+[Service]
+User=reminderbot-prod
+Group=reminderbot-prod
+UMask=0077
+StandardInput=socket
+StandardOutput=socket
+StandardError=journal
+ExecStart=/usr/bin/python3 -I /usr/local/libexec/reminderbot-usb/backup.py export-pi
+RuntimeMaxSec=40min
+Environment=REMINDER_BOT_ENV=prod REMINDER_BOT_BACKUP_DIR=/srv/reminderbot-mirrors/prod/backups/snapshots REMINDER_BOT_DB_PATH=/srv/reminderbot-mirrors/prod/data/reminder_bot.sqlite3
+PrivateNetwork=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ReadWritePaths=/srv/reminderbot-mirrors/prod/backups /srv/reminderbot-mirrors/prod/data -/run/reminderbot-mirror-prod
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_UNIX

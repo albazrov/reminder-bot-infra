@@ -1,0 +1,22 @@
+[Unit]
+Description=Fetch private Debian snapshot for cold standby (%i)
+After=network-online.target reminderbot-mirror-sync@%i.service
+Wants=network-online.target
+ConditionPathExists=!/srv/reminderbot-mirrors/%i/data-frozen
+ConditionPathExists=!/srv/reminderbot-mirrors/%i/data-staging
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -IB /usr/local/libexec/reminderbot-data/mirror.py pull %i
+UMask=0077
+TimeoutStartSec=12min
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectHome=yes
+ProtectSystem=full
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+LimitCORE=0

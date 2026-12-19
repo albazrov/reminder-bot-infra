@@ -1,0 +1,8 @@
+# Requires a dedicated Mac interface and a VM with no other network path.
+pilot_if = "@PILOT_IF@"
+pilot_mac = "192.168.5.2"
+pilot_guest = "192.168.5.15"
+
+pass in quick on $pilot_if inet proto tcp from $pilot_guest to $pilot_mac port 3128 flags S/SA keep state
+pass out quick on $pilot_if inet proto tcp from $pilot_mac to $pilot_guest port 22 flags S/SA keep state
+block drop log quick on $pilot_if all

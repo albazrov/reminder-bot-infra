@@ -1,0 +1,20 @@
+[Unit]
+Description=Prepare a verified %i release on the Raspberry Pi standby
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -I /usr/local/lib/reminderbot-mirrors-v1/scripts/raspberry_mirror.py sync %i
+TimeoutStartSec=25min
+UMask=0077
+PrivateTmp=yes
+PrivateDevices=yes
+NoNewPrivileges=yes
+ProtectHome=yes
+ProtectSystem=full
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+InaccessiblePaths=-/mnt -/media

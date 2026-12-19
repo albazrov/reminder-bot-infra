@@ -1,0 +1,23 @@
+[Unit]
+Description=Verify and save %i prod on USB
+RequiresMountsFor=/mnt/external_data
+After=local-fs.target
+
+[Service]
+Type=oneshot
+User=reminderbot-backup
+Group=reminderbot-backup
+UMask=0077
+TimeoutStartSec=45min
+ExecStart=/usr/bin/python3 -I /usr/local/libexec/reminderbot-usb/backup.py %i
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/mnt/external_data/reminderbot-backups/%i-prod
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6

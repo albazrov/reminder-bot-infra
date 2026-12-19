@@ -1,0 +1,388 @@
+{
+  "files": {
+    ".githooks/pre-push": {
+      "mode": "0755",
+      "sha256": "37e6cea7a444504ed50b15ac7c1a7ec7b6dcd151c5a53e5c2a4732da6a7f6128"
+    },
+    ".gitignore": {
+      "mode": "0644",
+      "sha256": "a640bd725c788097c9e7f2e5515a2721b64753229187a1ce0fe6fea4016a665d"
+    },
+    "README.md": {
+      "mode": "0644",
+      "sha256": "acb2c50cf437824b5d9c498ff3184fb8502fe50fabed0db73399ad011f2af8ae"
+    },
+    "config/site.example.json": {
+      "mode": "0644",
+      "sha256": "a017ec7995fe877b6d1eb4992ba84b937e47e04829e19589a39720fb0e8edb10"
+    },
+    "docs/DEBIAN_BOOTSTRAP_AND_PROD.md": {
+      "mode": "0644",
+      "sha256": "e9f4b98814028c7362bb3e4d7a841a142553f9d752eb65baab6fa53cc59c03e0"
+    },
+    "docs/HOST_MIGRATION.md": {
+      "mode": "0644",
+      "sha256": "ac9859666d36cd99e161f9aeec16f3057f7efb030492537c8d7e757acb7af571"
+    },
+    "docs/ISSUE_TO_DEPLOY_PROCESS.html": {
+      "mode": "0644",
+      "sha256": "dad60a9fcf0b3a54674ccf8cd3f18331a21ddd40a62b1cc403e25523c0f09e84"
+    },
+    "docs/PI_SERVICES.md": {
+      "mode": "0644",
+      "sha256": "bd3119ae2f0265e1ffcf0c752ba48cc62054191e4713fe999d8beabfce2970ad"
+    },
+    "docs/PROD_DEPLOY_DEBIAN.md": {
+      "mode": "0644",
+      "sha256": "9c4b06141186e76d0dde9d700267b5a2cb3e9c662e130c2243583d160266b65c"
+    },
+    "docs/PUBLICATION.md": {
+      "mode": "0644",
+      "sha256": "22e4d4e592e5acbd366a882bdde94a74fde8b642c428ad755ec6152069454c81"
+    },
+    "docs/RASPBERRY_MIRRORS.md": {
+      "mode": "0644",
+      "sha256": "8e7868119ce1958731c5358198b25656e6792b5a5d1ea113c3f87bb7b78dacb8"
+    },
+    "docs/SITE_CONFIG.md": {
+      "mode": "0644",
+      "sha256": "1d8dc4bc918866b5493457eff9f43ac2cce2db6f3fce4bd00ac5e953a8c40f21"
+    },
+    "mirror-data/README.md": {
+      "mode": "0644",
+      "sha256": "7a5ecd29550af34f8ef4991f2efa33bfe0468a0fe2cda5331035200a88d86fd8"
+    },
+    "mirror-data/install.sh": {
+      "mode": "0755",
+      "sha256": "24b1f9317db8bffea4ac539a8a610d8bdf6617dd4d1ffc86b137d1829ac49dcc"
+    },
+    "mirror-data/mirror.py": {
+      "mode": "0644",
+      "sha256": "a32de3ee39e8a8d308ca71ed8aabb3a010acdc292fefcd33a605f9a1b2b70a67"
+    },
+    "mirror-data/reminderbot-data@.service": {
+      "mode": "0644",
+      "sha256": "6c5a7ce8097e99c35a3b91bb22ddddd6386b2763a9dbc18800865ee91fe942c9"
+    },
+    "mirror-data/reminderbot-data@.timer": {
+      "mode": "0644",
+      "sha256": "d51e045bb5147dea65121fcb8359622ecff27d915c78eeaaba50283406ac7208"
+    },
+    "mirror-data/tests/test_mirror_data.py": {
+      "mode": "0644",
+      "sha256": "2d7d7f974214721808f01277b89de32d6153872171bbb50251b137ee046900f1"
+    },
+    "scripts/activate_raspberry_mirrors.py": {
+      "mode": "0755",
+      "sha256": "28d4422a22cce1246cd834766367b4e46ed7fdf58b6bdc03fd9f2f02db19eddc"
+    },
+    "scripts/bootstrap_debian.py": {
+      "mode": "0755",
+      "sha256": "26990b028db54a67656cb3637b130a6384a06ebfa2026aefeb6415bf1d1f3874"
+    },
+    "scripts/check_publication.py": {
+      "mode": "0644",
+      "sha256": "ac1e8f96896b19f751541696477bd3c016bc748ac268845b0ce506ed204a9ced"
+    },
+    "scripts/collect_task_to_prod_pilot_admin.sh": {
+      "mode": "0755",
+      "sha256": "e84bf406540618971101b22213309452f9037fa85acbf42b5be117678a4915cf"
+    },
+    "scripts/compact_pilot_disks.py": {
+      "mode": "0644",
+      "sha256": "c726569cda509942a2cfa749105ad4ea0dfa34b82df4e086a691b9f3607c8b0b"
+    },
+    "scripts/compact_pilot_disks_admin.sh": {
+      "mode": "0755",
+      "sha256": "74d7e5e2889691aa2ef6313d7eeea9f55b7a10f60ddb296ec99be2d879326fbe"
+    },
+    "scripts/configure_site.py": {
+      "mode": "0644",
+      "sha256": "9d4d62525e2685b0110eb66ee2f39e38c9a55818917bfd49f647fa92e30f8e13"
+    },
+    "scripts/copy_pilot_disk_guest.sh": {
+      "mode": "0755",
+      "sha256": "515117612769182d7e6d7c7b2e623bc19fb647f3a1f106a188e28c8bf17dc9ed"
+    },
+    "scripts/deploy_test.sh": {
+      "mode": "0755",
+      "sha256": "6410cbd130647a869549d03e86fcda72b1fadd07e274dc271263079e99e4b3e1"
+    },
+    "scripts/export_test_db.py": {
+      "mode": "0644",
+      "sha256": "64bcf782d0fd4575bd3c9ec9ba5e37de3085e1cb8f9dfaecbd0b6ac2d5e9bb23"
+    },
+    "scripts/fetch_pilot_artifacts_sftp.sh": {
+      "mode": "0755",
+      "sha256": "1bedc4bb7b258a3dd3529a13459f48714ef9e3d625e73946a903d079b5d377bd"
+    },
+    "scripts/import_test_db.py": {
+      "mode": "0644",
+      "sha256": "9a3ef9ef6e24a0efec7326ef88bafdfa29da04b14c77c97f18b2bb7c5c3175b2"
+    },
+    "scripts/install_pilot_pf_admin.sh": {
+      "mode": "0755",
+      "sha256": "483dff0102dfc436ad08b62d1e9590b5c23d3af0aa2ba187eac2ab6a98f33687"
+    },
+    "scripts/install_pilot_vm_service_admin.sh": {
+      "mode": "0755",
+      "sha256": "32eb10e9d0631a8e842c3e937adc97e2798276f7e7d2e03e1f7c63d6f3adb050"
+    },
+    "scripts/install_prod_deploy_debian.sh": {
+      "mode": "0755",
+      "sha256": "84083fc6d24f45acba007a178d758c822e1323f600d3f266ba943b8efbf8ed16"
+    },
+    "scripts/install_test_updaters_admin.sh": {
+      "mode": "0755",
+      "sha256": "ddba13ef6e2e6536dae906577e4b12c9edc4f55254cc2316bcadda2bf714d310"
+    },
+    "scripts/lima-pilot-firewall/reminder-pilot-interface.pf.in": {
+      "mode": "0644",
+      "sha256": "f649a1d2e0e711956a9c811233c59810d212b3e35c35667d68bf81ac69a7588a"
+    },
+    "scripts/lima-pilot-firewall/reminder-pilot.nft": {
+      "mode": "0644",
+      "sha256": "909bdf5e9e9e661015c236e76a5839b212120235394419126eec5117c52538b3"
+    },
+    "scripts/lima-pilot-firewall/reminder-pilot.pf.in": {
+      "mode": "0644",
+      "sha256": "82595292bc6cb98357963e95feaa80ba9e971ff5a1ae4a8d6296e01d487c4eba"
+    },
+    "scripts/login_pilot_codex_admin.sh": {
+      "mode": "0755",
+      "sha256": "a2260626525b40af6832a96f53e73802af28afd9db93b746faf5b245debe7ebc"
+    },
+    "scripts/package_raspberry_mirrors.py": {
+      "mode": "0755",
+      "sha256": "06957860ccba08f8a2aa44f9218547d477d1a78807e6e905a30ac7b1733fdf0e"
+    },
+    "scripts/pilot_controller_ssh.sh": {
+      "mode": "0755",
+      "sha256": "c5f5b9ba1cc07161cf50573562dceaa518aa99fa188014cea72704208d225694"
+    },
+    "scripts/pilot_sftp_guest.sh": {
+      "mode": "0755",
+      "sha256": "6440f5d3d2ec52f2ff14523719b9e90de1e4713cd3d6f3acaefcd8356ce3f2ef"
+    },
+    "scripts/prepare_host.sh": {
+      "mode": "0755",
+      "sha256": "4a5c9175d747c49714d6c858fdea345e92d2730c38e8c238f7de70b4913c807c"
+    },
+    "scripts/prepare_pilot_qemu_guest.sh": {
+      "mode": "0755",
+      "sha256": "ff3d92c0da11e3a51ab6dabb6b644910cae3c385b414cf4f37d4e4be393b32f5"
+    },
+    "scripts/prepare_pilot_squid_launchagent.py": {
+      "mode": "0644",
+      "sha256": "00edbac5f4dce9ec895fad78934d7cd427ca5ac7bdc56e3a64f85f7f03553a8e"
+    },
+    "scripts/prepare_test_start.py": {
+      "mode": "0644",
+      "sha256": "5eb71c64e14bbb818f1139f95e8edd346e592358fe7f80ad6609b1b8b2084b33"
+    },
+    "scripts/raspberry_mirror.py": {
+      "mode": "0755",
+      "sha256": "c75fdbebac7a2c104040c29bd93aa8a2d3d9290c8b3dc9281d95024ba91be8da"
+    },
+    "scripts/refresh_prod_debian.py": {
+      "mode": "0644",
+      "sha256": "12b18032b6246541cc6ffdb7926be294a57975b7da7e18a6a699ad2acbf47aed"
+    },
+    "scripts/refresh_test_debian.sh": {
+      "mode": "0755",
+      "sha256": "0639e4c155e74eed3e1b7a42b992733a045846362220b384e30a84e1fbe11510"
+    },
+    "scripts/refresh_test_raspberry.sh": {
+      "mode": "0755",
+      "sha256": "9d3b1bce0e54480e5fca369cb34be126d1889e2c957b872b6e1b6ef5dca765bb"
+    },
+    "scripts/repair_single_nic_proxy_admin.sh": {
+      "mode": "0755",
+      "sha256": "030d06a3767fc534a1f0852dc7a76b24c2f06e9d0f8f642887c70cc0d0843157"
+    },
+    "scripts/request_prod_deploy.sh": {
+      "mode": "0755",
+      "sha256": "2fc48b91b98e322b9d25e0a41e0f5035d6cdb57523c3772946c39c52e13de7ff"
+    },
+    "scripts/resume_task_to_prod_pilot_admin.sh": {
+      "mode": "0755",
+      "sha256": "4493707ba616c354254ab9ea873d220f16dd7bf2bb0e3e6e663f3fbef2583b76"
+    },
+    "scripts/run_isolated_issue.sh": {
+      "mode": "0755",
+      "sha256": "0558ff7c0c2ed4af25d1199719d15da31ba3964ae8ceacb9861217e901e36455"
+    },
+    "scripts/run_issue_132_pilot_admin.sh": {
+      "mode": "0755",
+      "sha256": "f86b40eeb6703340fd49dfdd107c9cf404e7da6d531a67dc97be339357e9e638"
+    },
+    "scripts/run_issue_138_pilot_admin.sh": {
+      "mode": "0755",
+      "sha256": "c63aba9e367bdc627cd44a329b0c25d85925f85e482382bb30ef3737a7cb5fce"
+    },
+    "scripts/run_lima_pilot_admin.sh": {
+      "mode": "0755",
+      "sha256": "bee2b64639e0ca6962a4c253414ed07e8b0947d0012dbaac2775c9e0bca449f2"
+    },
+    "scripts/run_single_nic_pilot_admin.sh": {
+      "mode": "0755",
+      "sha256": "f5cc2251dd51fc0ea4da6de0d5451fedecd974cd207ec7f168d9e76dc386d049"
+    },
+    "scripts/run_task_to_prod_pilot_admin.sh": {
+      "mode": "0755",
+      "sha256": "e44159eed4ee8c1029b475cf53108277430b2bad2c0bcc20a989e2f252e841e8"
+    },
+    "scripts/setup_lima_pilot.py": {
+      "mode": "0755",
+      "sha256": "71b220ce83dfef9893cf2584ecd45e4b876a02045006ca21647c6317fb75541d"
+    },
+    "scripts/setup_pilot_sftp_admin.sh": {
+      "mode": "0755",
+      "sha256": "44b59c692d407da74898f0be722d0685306fb0103290b378f1d59bdec27cf644"
+    },
+    "scripts/setup_single_nic_pilot.py": {
+      "mode": "0644",
+      "sha256": "47a22416a616291bf6f8bfd8a188115310883375754577d0a9a7956865d48ac3"
+    },
+    "scripts/sync_project_status.py": {
+      "mode": "0644",
+      "sha256": "642047d2e718e8717c882add867a739820425b4233c1a18b43667e743cc8a8c8"
+    },
+    "scripts/systemd/reminderbot-mirror-sync@.service": {
+      "mode": "0644",
+      "sha256": "d8e474ed5b07a3850598f3ec2f85c4d512a04139637ce2295943287bba6f4131"
+    },
+    "scripts/systemd/reminderbot-mirror-sync@.timer": {
+      "mode": "0644",
+      "sha256": "af39a4239ff308b73b7b31ecd94f1692c51553f2ec206d5469491f446854c612"
+    },
+    "scripts/systemd/reminderbot-mirror@.service": {
+      "mode": "0644",
+      "sha256": "a18b8d9d2e73a68579e2fe72e36552c984fce9e2e9ac8a3addc5595c5c093956"
+    },
+    "scripts/systemd/reminderbot-prod-deploy-guard.conf": {
+      "mode": "0644",
+      "sha256": "2b0fe8c2bf4584a9d5373b09426ff4ec478bc6be175b6bd7cb8b87827c587755"
+    },
+    "scripts/systemd/reminderbot-prod-deploy@.service": {
+      "mode": "0644",
+      "sha256": "f02d6f9fbb130a388bb96010385c40afadaab209dcbb74765313e6a23ca069d0"
+    },
+    "scripts/systemd/reminderbot-prod-recover@.service": {
+      "mode": "0644",
+      "sha256": "3db99909544f467d7d6c36e4633add4846905e5005ac967739990611192422c8"
+    },
+    "scripts/systemd/reminderbot-prod.service": {
+      "mode": "0644",
+      "sha256": "14042c03b43c0eca46ae81d34ff42eac307bb0e2b00581a0addcca24321a7762"
+    },
+    "scripts/systemd/reminderbot-test-deploy.service": {
+      "mode": "0644",
+      "sha256": "0b341f47b3eeb2c18e5769e4d3baf1affddab0bdad7f0c15af565fe0ac00f367"
+    },
+    "scripts/systemd/reminderbot-test-deploy.timer": {
+      "mode": "0644",
+      "sha256": "0db219c061a77d949ecbe5df3705ca83571b2a659105b69c97dba66010312d57"
+    },
+    "scripts/systemd/reminderbot-test.service": {
+      "mode": "0644",
+      "sha256": "891ab047572fc06608e50e8d26a8688a23df5852bb82b3e58270f6a497a4ee19"
+    },
+    "scripts/test_release.py": {
+      "mode": "0644",
+      "sha256": "5a68cebecca388f81ed9568e754a56d1724336e60add1971954c3cd960835df0"
+    },
+    "tests/test_activate_raspberry_mirrors.py": {
+      "mode": "0644",
+      "sha256": "af269311426862093f9185cd598c22417de44040ac4e99a6895a866d885cfaea"
+    },
+    "tests/test_bootstrap_debian.py": {
+      "mode": "0644",
+      "sha256": "ea639a64c03782c0f4549020016160e006136233bd1fd0395db8b5eea07bafb6"
+    },
+    "tests/test_check_publication.py": {
+      "mode": "0644",
+      "sha256": "947be5c7a8bfcaa52afe9a0cf82d6590ad130244b431070f9cbdb06cdc0a738e"
+    },
+    "tests/test_configure_site.py": {
+      "mode": "0644",
+      "sha256": "6139277837f0845f01ab4c205a9042c19500f323b05566acda31ecc9c7a49045"
+    },
+    "tests/test_prod_release.py": {
+      "mode": "0644",
+      "sha256": "e6513e3887ccb435d4c3b4e4fb1d21d81d192dab6b89758b28be757f2934f023"
+    },
+    "tests/test_project_status_sync.py": {
+      "mode": "0644",
+      "sha256": "a195747567c32b664af1bf5c08c4ab6801f8c76c0e90a187f2694915b388a745"
+    },
+    "tests/test_raspberry_mirror.py": {
+      "mode": "0644",
+      "sha256": "e266f4b647358b6e22f6c85e841961085d945673f03a44b44064f9432beeb92a"
+    },
+    "tests/test_run_isolated_issue.py": {
+      "mode": "0644",
+      "sha256": "9af4f09a90a1539f691aeb1bf1b3046ce23a8b2c484b905dbc01594bf5c35170"
+    },
+    "tests/test_setup_lima_pilot.py": {
+      "mode": "0644",
+      "sha256": "eb14f19671ff03ce541c56dc64e4548eb059064dade293d32297b8f37dce27f0"
+    },
+    "tests/test_test_release.py": {
+      "mode": "0644",
+      "sha256": "4528c30a8728ae4df2b1799791b74be8edb82f05168c6d6c83b29d684c6175f3"
+    },
+    "usb-backup/README.md": {
+      "mode": "0644",
+      "sha256": "ea3ef97ecee71594036c3ed57bdba9957eeab0fea3144e17de6ceadcfe16d36d"
+    },
+    "usb-backup/backup.py": {
+      "mode": "0644",
+      "sha256": "b3aabbb4ae7a55cb0587ceefdd848934f38cee1685314478475fe2087732f1bb"
+    },
+    "usb-backup/debian.conf": {
+      "mode": "0644",
+      "sha256": "10358779697fd28e63c96e7e1f337aa2f3752b913fadaab5c0585252f169d612"
+    },
+    "usb-backup/import-pi.sh": {
+      "mode": "0644",
+      "sha256": "6dbbe6f11ac7bf053f636f76b28d668657bb18f461a34f538eb6d80bdd52e088"
+    },
+    "usb-backup/install-debian.sh": {
+      "mode": "0644",
+      "sha256": "67b32280229c3a4abad8c6c41fda04b211003430727885bc3adff6d457375b01"
+    },
+    "usb-backup/install-pi.sh": {
+      "mode": "0644",
+      "sha256": "e5fc9905af70a8e751a0203be7ea117949be1fa553af8d7a765a279e1943562f"
+    },
+    "usb-backup/pi.conf": {
+      "mode": "0644",
+      "sha256": "7733ad11e8fca430f542102bcfe1a3e31e5031e1aa6722358a72051f161b982e"
+    },
+    "usb-backup/prepare-active-debian.sh": {
+      "mode": "0644",
+      "sha256": "8d2ed00bfeb0e4f53f9b3c55b35f84926712c1b0d78e898a8513af01e085cdb2"
+    },
+    "usb-backup/reminderbot-usb-export.socket": {
+      "mode": "0644",
+      "sha256": "c315eb9c4a274cc7321855ff1df422918b0d6d5acb8c45baff38bc22382e60e4"
+    },
+    "usb-backup/reminderbot-usb-export@.service": {
+      "mode": "0644",
+      "sha256": "f5bd57b2771ee6ef2d5db13779708b87e470e487647a6364944785454906d7d2"
+    },
+    "usb-backup/reminderbot-usb@.service": {
+      "mode": "0644",
+      "sha256": "2089fdcdc6e67211dafc606354eadbf38acdfcb68729bd045489ab49d14c6ca0"
+    },
+    "usb-backup/reminderbot-usb@.timer": {
+      "mode": "0644",
+      "sha256": "047f8c6f89f7c5c41f08745946ab74c620190eb90a2cea793fe7b644d96261bb"
+    },
+    "usb-backup/tests/test_backup.py": {
+      "mode": "0644",
+      "sha256": "8e968a742ff9de6aae1546e25a81d7066d997e792f6b032d6decdb8bbee94b20"
+    }
+  }
+}

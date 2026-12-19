@@ -1,0 +1,15 @@
+table inet reminder_pilot {
+  set host_pf_probe {
+    type mark
+    flags timeout
+  }
+  chain output {
+    type filter hook output priority filter; policy drop;
+    oifname "lo" accept
+    ct direction reply ct state established,related accept
+    ip daddr 192.168.5.2 tcp dport 3128 counter accept
+    ip daddr { 192.168.5.2, 255.255.255.255 } udp sport 68 udp dport 67 accept
+    meta skuid 0 meta mark @host_pf_probe counter accept
+    counter drop
+  }
+}

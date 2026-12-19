@@ -1,0 +1,18 @@
+[Unit]
+Description=Reminder Bot production
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=reminderbot-prod
+Group=reminderbot-prod
+WorkingDirectory=/srv/reminderbot-production/prod
+Environment=REMINDER_BOT_ENV=prod
+UMask=0077
+ExecStart=/srv/reminderbot-production/prod/venv/bin/python -u /srv/reminderbot-production/prod/reminder_bot.py --shm-dir /srv/reminderbot-production/state --log-dir /var/log/reminderbot-prod
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=60
+
+[Install]
+WantedBy=multi-user.target

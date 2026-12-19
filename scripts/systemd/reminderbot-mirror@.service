@@ -1,0 +1,37 @@
+[Unit]
+Description=Reminder Bot manual Raspberry Pi standby (%i)
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=/run/reminderbot-mirror-control/%i.env
+
+[Service]
+Type=exec
+User=reminderbot-%i
+Group=reminderbot-%i
+UMask=0077
+WorkingDirectory=/srv/reminderbot-mirrors/%i/current
+Environment=REMINDER_BOT_ENV=%i
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=REMINDER_BOT_DB_PATH=/srv/reminderbot-mirrors/%i/data/reminder_bot.sqlite3
+Environment=REMINDER_BOT_BACKUP_DIR=/srv/reminderbot-mirrors/%i/backups/snapshots
+EnvironmentFile=/run/reminderbot-mirror-control/%i.env
+RuntimeDirectory=reminderbot-mirror-%i
+RuntimeDirectoryMode=0700
+RuntimeDirectoryPreserve=yes
+LogsDirectory=reminderbot-mirror-%i
+LogsDirectoryMode=0700
+ExecStart=/srv/reminderbot-mirrors/%i/current/venv/bin/python -u /srv/reminderbot-mirrors/%i/current/reminder_bot.py --shm-dir /run/reminderbot-mirror-%i --log-dir /var/log/reminderbot-mirror-%i
+Restart=no
+TimeoutStopSec=60
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectHome=yes
+ProtectSystem=strict
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+CapabilityBoundingSet=
+ReadWritePaths=/srv/reminderbot-mirrors/%i/data /srv/reminderbot-mirrors/%i/backups
+InaccessiblePaths=-/mnt -/media -/run/reminderbot-mirror-control

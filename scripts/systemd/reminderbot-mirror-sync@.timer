@@ -1,0 +1,11 @@
+[Unit]
+Description=Check the approved %i release on GitHub every 15 minutes
+
+[Timer]
+OnCalendar=*:0/15
+Persistent=true
+RandomizedDelaySec=90
+Unit=reminderbot-mirror-sync@%i.service
+
+[Install]
+WantedBy=timers.target

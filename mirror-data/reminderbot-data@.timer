@@ -1,0 +1,10 @@
+[Unit]
+Description=Refresh cold standby data every 15 minutes (%i)
+
+[Timer]
+OnCalendar=*-*-* *:06,21,36,51:00
+RandomizedDelaySec=90
+Persistent=true
+
+[Install]
+WantedBy=timers.target

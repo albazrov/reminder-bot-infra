@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>От задачи GitHub до деплоя reminder_bot</title>
+<style>
+  :root { color-scheme: light; color: #172f46; background: #f0f4f8; font: 16px/1.6 system-ui, sans-serif; }
+  body { margin: 0; }
+  main { max-width: 62rem; margin: 1.5rem auto; padding: clamp(1rem, 4vw, 3rem); background: white; }
+  h1, h2, h3 { line-height: 1.23; }
+  h1 { font-size: clamp(1.9rem, 4.2vw, 3.1rem); margin: 0 0 .6em; }
+  h2 { border-bottom: 1px solid #cbd9e5; padding-bottom: .35em; margin-top: 1.8em; }
+  h3 { margin-top: 1.65em; }
+  figure { margin: 1.5rem 0; }
+  .scroll { overflow-x: auto; }
+  .diagram { border: 1px solid #cbd9e5; border-radius: .6rem; padding: .5rem; background: #fbfdff; }
+  svg { display: block; width: 100%; max-width: 55rem; min-width: 43rem; height: auto; margin: auto; }
+  figcaption { margin-top: .6rem; }
+  th, td { padding: .55rem .8rem; border-bottom: 1px solid #d5e0e9; text-align: left; vertical-align: top; }
+  th { background: #edf5fd; }
+  table { border-collapse: collapse; width: 100%; }
+  td:first-child { min-width: 9rem; }
+  a { color: #135682; }
+  pre { background: #edf4fa; padding: .85rem 1rem; overflow-x: auto; border-radius: .4rem; line-height: 1.5; }
+  code { font: .9em ui-monospace, monospace; }
+  @media print {
+    :root, main { background: white; }
+    main { padding: 0; margin: 0; max-width: none; }
+    figure { break-before: page; break-inside: avoid; }
+    svg { min-width: 0; max-width: 158mm; }
+    pre { white-space: pre-wrap; }
+  }
+</style>
+</head>
+<body>
+<main>
+<h1>От задачи GitHub до деплоя reminder_bot</h1>
+<p>Целевая схема изолированного процесса. Владелец вручную разрешает старт. Пилот завершает разработку, тесты и отдельное ревью в Linux VM, сохраняет патч и ведёт отчёт. Автоматическую публикацию подключаем после приёмки изоляции и готовности обязательного CI для <code>dev</code>.</p>
+<figure>
+<div class="diagram scroll" tabindex="0">
+<svg role="img" aria-labelledby="process-title process-desc" width="688pt" height="928pt"
+ viewBox="0.00 0.00 688.06 928.34" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><title id="process-title">Путь задачи от issue до prod</title><desc id="process-desc">Если локальный Codex-ревьюер, проверки PR в dev или test либо CodeRabbit в main находят замечания, каждый этап направляет их диспетчеру. Диспетчер передаёт замечания на исправление Codex-разработчику в Linux VM.</desc>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(11.52 916.82)">
+
+<g id="clust2" class="cluster">
+<title>cluster_vm</title>
+<path fill="#f4f8fc" stroke="#92a9be" stroke-width="1.3" d="M20,-555.18C20,-555.18 302,-555.18 302,-555.18 308,-555.18 314,-561.18 314,-567.18 314,-567.18 314,-728.74 314,-728.74 314,-734.74 308,-740.74 302,-740.74 302,-740.74 20,-740.74 20,-740.74 14,-740.74 8,-734.74 8,-728.74 8,-728.74 8,-567.18 8,-567.18 8,-561.18 14,-555.18 20,-555.18"/>
+<text text-anchor="middle" x="161" y="-722.49" font-family="Arial" font-size="15.00" fill="#243f58" style="paint-order:stroke;stroke:#f4f8fc;stroke-width:6px;stroke-linejoin:round">Изолированная Linux VM</text>
+</g>
+<!-- owner -->
+<g id="node1" class="node">
+<title>owner</title>
+<path fill="#fff3db" stroke="#b18848" stroke-width="1.2" d="M277.77,-905.3C277.77,-905.3 44.23,-905.3 44.23,-905.3 38.23,-905.3 32.22,-899.3 32.22,-893.3 32.22,-893.3 32.22,-855.02 32.22,-855.02 32.22,-849.02 38.22,-843.02 44.22,-843.02 44.22,-843.02 277.77,-843.02 277.77,-843.02 283.77,-843.02 289.77,-849.02 289.77,-855.02 289.77,-855.02 289.77,-893.3 289.77,-893.3 289.77,-899.3 283.77,-905.3 277.77,-905.3"/>
+<text text-anchor="middle" x="161" y="-884.31" font-family="Arial" font-size="13.00" fill="#162d48">Владелец и Codex</text>
+<text text-anchor="middle" x="161" y="-869.31" font-family="Arial" font-size="13.00" fill="#162d48">Согласуют issue и критерии приёмки</text>
+<text text-anchor="middle" x="161" y="-854.31" font-family="Arial" font-size="13.00" fill="#162d48">Владелец вручную разрешает старт</text>
+</g>
+<!-- intake -->
+<g id="node2" class="node">
+<title>intake</title>
+<path fill="#edf5fd" stroke="#7494b5" stroke-width="1.2" d="M289.4,-812.02C289.4,-812.02 32.6,-812.02 32.6,-812.02 26.6,-812.02 20.6,-806.02 20.6,-800.02 20.6,-800.02 20.6,-776.74 20.6,-776.74 20.6,-770.74 26.6,-764.74 32.6,-764.74 32.6,-764.74 289.4,-764.74 289.4,-764.74 295.4,-764.74 301.4,-770.74 301.4,-776.74 301.4,-776.74 301.4,-800.02 301.4,-800.02 301.4,-806.02 295.4,-812.02 289.4,-812.02"/>
+<text text-anchor="middle" x="161" y="-791.03" font-family="Arial" font-size="13.00" fill="#162d48">Диспетчер на Mac</text>
+<text text-anchor="middle" x="161" y="-776.03" font-family="Arial" font-size="13.00" fill="#162d48">Собирает контекст и фиксирует SHA dev</text>
+</g>
+<!-- owner&#45;&gt;intake -->
+<g id="edge4" class="edge">
+<title>owner&#45;&gt;intake</title>
+<path fill="none" stroke="#516e89" stroke-width="1.25" d="M161,-842.91C161,-836.02 161,-828.66 161,-821.69"/>
+<polygon fill="#516e89" stroke="#516e89" stroke-width="1.25" points="163.66,-821.97 161,-814.37 158.34,-821.97 163.66,-821.97"/>
+</g>
+<!-- issue_log -->
+<g id="node3" class="node">
+<title>issue_log</title>
+<path fill="#f4f0fa" stroke="#9b7cb6" stroke-width="1.2" d="M626.65,-812.02C626.65,-812.02 371.35,-812.02 371.35,-812.02 365.35,-812.02 359.35,-806.02 359.35,-800.02 359.35,-800.02 359.35,-776.74 359.35,-776.74 359.35,-770.74 365.35,-764.74 371.35,-764.74 371.35,-764.74 626.65,-764.74 626.65,-764.74 632.65,-764.74 638.65,-770.74 638.65,-776.74 638.65,-776.74 638.65,-800.02 638.65,-800.02 638.65,-806.02 632.65,-812.02 626.65,-812.02"/>
+<text text-anchor="middle" x="499" y="-791.03" font-family="Arial" font-size="13.00" fill="#162d48">GitHub Issue</text>
+<text text-anchor="middle" x="499" y="-776.03" font-family="Arial" font-size="13.00" fill="#162d48">Оркестратор ведёт историю выполнения</text>
+</g>
+<!-- intake&#45;&gt;issue_log -->
+<g id="edge1" class="edge">
+<title>intake:e&#45;&gt;issue_log:w</title>
+<path fill="none" stroke="#8c71a4" stroke-width="1.25" stroke-dasharray="5,2" d="M301.4,-788.38C301.4,-788.38 315,-803.38 315,-803.38 315,-803.38 345.75,-803.38 345.75,-803.38 345.75,-803.38 346.4,-802.66 347.42,-801.54"/>
+<polygon fill="#8c71a4" stroke="#8c71a4" stroke-width="1.25" points="354.94,-797.2 358.08,-789.78 351,-793.63 354.94,-797.2"/>
+<text text-anchor="middle" x="330.38" y="-806.43" font-family="Arial" font-size="11.00" fill="#644a7a">Отчёт</text>
+</g>
+<!-- work -->
+<g id="node4" class="node">
+<title>work</title>
+<path fill="#edf5fd" stroke="#7494b5" stroke-width="1.2" d="M283.02,-697.74C283.02,-697.74 38.98,-697.74 38.98,-697.74 32.98,-697.74 26.97,-691.74 26.97,-685.74 26.97,-685.74 26.97,-662.46 26.97,-662.46 26.97,-656.46 32.97,-650.46 38.97,-650.46 38.97,-650.46 283.02,-650.46 283.02,-650.46 289.02,-650.46 295.02,-656.46 295.02,-662.46 295.02,-662.46 295.02,-685.74 295.02,-685.74 295.02,-691.74 289.02,-697.74 283.02,-697.74"/>
+<text text-anchor="middle" x="161" y="-676.75" font-family="Arial" font-size="13.00" fill="#162d48">Codex&#45;разработчик</text>
+<text text-anchor="middle" x="161" y="-661.75" font-family="Arial" font-size="13.00" fill="#162d48">Реализация или исправление → тесты</text>
+</g>
+<!-- intake&#45;&gt;work -->
+<g id="edge5" class="edge">
+<title>intake&#45;&gt;work</title>
+<path fill="none" stroke="#516e89" stroke-width="1.25" d="M161,-764.39C161,-747.96 161,-725.64 161,-707.43"/>
+<polygon fill="#516e89" stroke="#516e89" stroke-width="1.25" points="163.66,-707.55 161,-699.95 158.34,-707.55 163.66,-707.55"/>
+</g>
+<!-- review -->
+<g id="node5" class="node">
+<title>review</title>
+<path fill="#edf5fd" stroke="#7494b5" stroke-width="1.2" d="M284.52,-619.46C284.52,-619.46 37.48,-619.46 37.48,-619.46 31.48,-619.46 25.47,-613.46 25.47,-607.46 25.47,-607.46 25.47,-584.18 25.47,-584.18 25.47,-578.18 31.47,-572.18 37.47,-572.18 37.47,-572.18 284.52,-572.18 284.52,-572.18 290.52,-572.18 296.52,-578.18 296.52,-584.18 296.52,-584.18 296.52,-607.46 296.52,-607.46 296.52,-613.46 290.52,-619.46 284.52,-619.46"/>
+<text text-anchor="middle" x="161" y="-598.47" font-family="Arial" font-size="13.00" fill="#162d48">Отдельный Codex&#45;ревьюер</text>
+<text text-anchor="middle" x="161" y="-583.47" font-family="Arial" font-size="13.00" fill="#162d48">Проверяет diff в контексте репозитория</text>
+</g>
+<!-- work&#45;&gt;review -->
+<g id="edge2" class="edge">
+<title>work&#45;&gt;review</title>
+<path fill="none" stroke="#516e89" stroke-width="1.25" d="M161,-650.21C161,-643.64 161,-636.33 161,-629.3"/>
+<polygon fill="#516e89" stroke="#516e89" stroke-width="1.25" points="163.66,-629.45 161,-621.85 158.34,-629.45 163.66,-629.45"/>
+</g>
+<!-- publish -->
+<g id="node6" class="node">
+<title>publish</title>
+<path fill="#edf5fd" stroke="#7494b5" stroke-width="1.2" d="M259.77,-518.68C259.77,-518.68 62.23,-518.68 62.23,-518.68 56.23,-518.68 50.22,-512.68 50.22,-506.68 50.22,-506.68 50.22,-468.4 50.22,-468.4 50.22,-462.4 56.22,-456.4 62.22,-456.4 62.22,-456.4 259.77,-456.4 259.77,-456.4 265.77,-456.4 271.77,-462.4 271.77,-468.4 271.77,-468.4 271.77,-506.68 271.77,-506.68 271.77,-512.68 265.77,-518.68 259.77,-518.68"/>
+<text text-anchor="middle" x="161" y="-497.69" font-family="Arial" font-size="13.00" fill="#162d48">Скрипт на Mac + GitHub App</text>
+<text text-anchor="middle" x="161" y="-482.69" font-family="Arial" font-size="13.00" fill="#162d48">Проверяет патч и публикует его</text>
+<text text-anchor="middle" x="161" y="-467.69" font-family="Arial" font-size="13.00" fill="#162d48">в той же рабочей ветке PR</text>
+</g>
+<!-- review&#45;&gt;publish -->
+<g id="edge6" class="edge">
+<title>review&#45;&gt;publish</title>
+<path fill="none" stroke="#516e89" stroke-width="1.25" d="M161,-571.76C161,-559.04 161,-542.89 161,-528.21"/>
+<polygon fill="#516e89" stroke="#516e89" stroke-width="1.25" points="163.66,-528.32 161,-520.72 158.34,-528.32 163.66,-528.32"/>
+<text text-anchor="middle" x="225.5" y="-536.73" font-family="Arial" font-size="11.00" fill="#344f69">Тесты и ревью пройдены</text>
+</g>
+<!-- dev -->
+<g id="node7" class="node">
+<title>dev</title>
+<path fill="#e8f5ee" stroke="#63987d" stroke-width="1.2" d="M269.15,-425.4C269.15,-425.4 52.85,-425.4 52.85,-425.4 46.85,-425.4 40.85,-419.4 40.85,-413.4 40.85,-413.4 40.85,-375.12 40.85,-375.12 40.85,-369.12 46.85,-363.12 52.85,-363.12 52.85,-363.12 269.15,-363.12 269.15,-363.12 275.15,-363.12 281.15,-369.12 281.15,-375.12 281.15,-375.12 281.15,-413.4 281.15,-413.4 281.15,-419.4 275.15,-425.4 269.15,-425.4"/>
+<text text-anchor="middle" x="161" y="-404.41" font-family="Arial" font-size="13.00" fill="#162d48">PR в dev</text>
+<text text-anchor="middle" x="161" y="-389.41" font-family="Arial" font-size="13.00" fill="#162d48">GitHub Actions и Codex проверяют</text>
+<text text-anchor="middle" x="161" y="-374.41" font-family="Arial" font-size="13.00" fill="#162d48">последнюю версию PR</text>
+</g>
+<!-- publish&#45;&gt;dev -->
+<g id="edge7" class="edge">
+<title>publish&#45;&gt;dev</title>
+<path fill="none" stroke="#516e89" stroke-width="1.25" d="M161,-456.15C161,-449.44 161,-442.24 161,-435.23"/>
+<polygon fill="#516e89" stroke="#516e89" stroke-width="1.25" points="163.66,-435.33 161,-427.73 158.34,-435.33 163.66,-435.33"/>
+</g>
+<!-- testpr -->
+<g id="node9" class="node">
+<title>testpr</title>
+<path fill="#e8f5ee" stroke="#63987d" stroke-width="1.2" d="M251.52,-319.62C251.52,-319.62 70.47,-319.62 70.47,-319.62 64.47,-319.62 58.47,-313.62 58.47,-307.62 58.47,-307.62 58.47,-284.34 58.47,-284.34 58.47,-278.34 64.47,-272.34 70.47,-272.34 70.47,-272.34 251.52,-272.34 251.52,-272.34 257.52,-272.34 263.52,-278.34 263.52,-284.34 263.52,-284.34 263.52,-307.62 263.52,-307.62 263.52,-313.62 257.52,-319.62 251.52,-319.62"/>
+<text text-anchor="middle" x="161" y="-298.63" font-family="Arial" font-size="13.00" fill="#162d48">PR dev → test</text>
+<text text-anchor="middle" x="161" y="-283.63" font-family="Arial" font-size="13.00" fill="#162d48">CI и отдельное ревью Codex</text>
+</g>
+<!-- dev&#45;&gt;testpr -->
+<g id="edge10" class="edge">
+<title>dev&#45;&gt;testpr</title>
+<path fill="none" stroke="#516e89" stroke-width="1.25" d="M161,-362.8C161,-352.06 161,-339.96 161,-329.09"/>
+<polygon fill="#516e89" stroke="#516e89" stroke-width="1.25" points="163.66,-329.41 161,-321.81 158.34,-329.41 163.66,-329.41"/>
+<text text-anchor="middle" x="245.38" y="-337.67" font-family="Arial" font-size="11.00" fill="#344f69">Проверки пройдены, merge в dev</text>
+</g>
+<!-- test -->
+<g id="node10" class="node">
+<title>test</title>
+<path fill="#edf5fd" stroke="#7494b5" stroke-width="1.2" d="M254.15,-228.84C254.15,-228.84 67.85,-228.84 67.85,-228.84 61.85,-228.84 55.85,-222.84 55.85,-216.84 55.85,-216.84 55.85,-193.56 55.85,-193.56 55.85,-187.56 61.85,-181.56 67.85,-181.56 67.85,-181.56 254.15,-181.56 254.15,-181.56 260.15,-181.56 266.15,-187.56 266.15,-193.56 266.15,-193.56 266.15,-216.84 266.15,-216.84 266.15,-222.84 260.15,-228.84 254.15,-228.84"/>
+<text text-anchor="middle" x="161" y="-207.85" font-family="Arial" font-size="13.00" fill="#162d48">Деплой в test и приёмка</text>
+<text text-anchor="middle" x="161" y="-192.85" font-family="Arial" font-size="13.00" fill="#162d48">Проверки по критериям issue</text>
+</g>
+<!-- testpr&#45;&gt;test -->
+<g id="edge11" class="edge">
+<title>testpr&#45;&gt;test</title>
+<path fill="none" stroke="#516e89" stroke-width="1.25" d="M161,-272.12C161,-261.94 161,-249.78 161,-238.69"/>
+<polygon fill="#516e89" stroke="#516e89" stroke-width="1.25" points="163.66,-238.79 161,-231.19 158.34,-238.79 163.66,-238.79"/>
+<text text-anchor="middle" x="245.38" y="-246.89" font-family="Arial" font-size="11.00" fill="#344f69">Проверки пройдены, merge в test</text>
+</g>
+<!-- release -->
+<g id="node11" class="node">
+<title>release</title>
+<path fill="#e8f5ee" stroke="#63987d" stroke-width="1.2" d="M234.28,-138.06C234.28,-138.06 87.72,-138.06 87.72,-138.06 81.73,-138.06 75.72,-132.06 75.72,-126.06 75.72,-126.06 75.72,-102.78 75.72,-102.78 75.72,-96.78 81.72,-90.78 87.72,-90.78 87.72,-90.78 234.28,-90.78 234.28,-90.78 240.28,-90.78 246.28,-96.78 246.28,-102.78 246.28,-102.78 246.28,-126.06 246.28,-126.06 246.28,-132.06 240.28,-138.06 234.28,-138.06"/>
+<text text-anchor="middle" x="161" y="-117.07" font-family="Arial" font-size="13.00" fill="#162d48">PR test → main</text>
+<text text-anchor="middle" x="161" y="-102.07" font-family="Arial" font-size="13.00" fill="#162d48">CI и ревью CodeRabbit</text>
+</g>
+<!-- test&#45;&gt;release -->
+<g id="edge12" class="edge">
+<title>test&#45;&gt;release</title>
+<path fill="none" stroke="#516e89" stroke-width="1.25" d="M161,-181.34C161,-171.16 161,-159 161,-147.91"/>
+<polygon fill="#516e89" stroke="#516e89" stroke-width="1.25" points="163.66,-148.01 161,-140.41 158.34,-148.01 163.66,-148.01"/>
+<text text-anchor="middle" x="209.38" y="-156.11" font-family="Arial" font-size="11.00" fill="#344f69">Приёмка пройдена</text>
+</g>
+<!-- prod -->
+<g id="node12" class="node">
+<title>prod</title>
+<path fill="#edf5fd" stroke="#7494b5" stroke-width="1.2" d="M244.02,-47.28C244.02,-47.28 77.98,-47.28 77.98,-47.28 71.97,-47.28 65.97,-41.28 65.97,-35.28 65.97,-35.28 65.97,-12 65.97,-12 65.97,-6 71.97,0 77.97,0 77.97,0 244.02,0 244.02,0 250.02,0 256.02,-6 256.02,-12 256.02,-12 256.02,-35.28 256.02,-35.28 256.02,-41.28 250.02,-47.28 244.02,-47.28"/>
+<text text-anchor="middle" x="161" y="-26.29" font-family="Arial" font-size="13.00" fill="#162d48">Слияние в main → деплой</text>
+<text text-anchor="middle" x="161" y="-11.29" font-family="Arial" font-size="13.00" fill="#162d48">Проверка prod</text>
+</g>
+<!-- release&#45;&gt;prod -->
+<g id="edge13" class="edge">
+<title>release&#45;&gt;prod</title>
+<path fill="none" stroke="#516e89" stroke-width="1.25" d="M161,-90.56C161,-80.38 161,-68.22 161,-57.13"/>
+<polygon fill="#516e89" stroke="#516e89" stroke-width="1.25" points="163.66,-57.23 161,-49.63 158.34,-57.23 163.66,-57.23"/>
+<text text-anchor="middle" x="212.38" y="-65.33" font-family="Arial" font-size="11.00" fill="#344f69">Проверки пройдены</text>
+</g>
+<!-- Review feedback routed through the orchestrator -->
+<g id="review-feedback" font-family="Arial" font-size="12">
+<title>Возврат замечаний на исправление</title>
+<g id="feedback-dispatcher">
+<rect x="390" y="-708" width="260" height="66" rx="12" fill="#fff3db" stroke="#b18848" stroke-width="1.2"/>
+<text x="520" y="-689" text-anchor="middle" fill="#162d48" font-size="13" font-weight="bold">Диспетчер на Mac</text>
+<text x="520" y="-673" text-anchor="middle" fill="#162d48">Управляющая часть оркестратора</text>
+<text x="520" y="-657" text-anchor="middle" fill="#162d48">Принимает замечания и выбирает SHA</text>
+</g>
+<g id="feedback-to-vm">
+<title>Диспетчер возвращает замечания разработчику в VM</title>
+<path d="M390,-674 H306" fill="none" stroke="#ae5929" stroke-width="1.5"/>
+<polygon points="297,-674 306,-678 306,-670" fill="#ae5929"/>
+<text x="344" y="-682" text-anchor="middle" fill="#874220">В VM</text>
+</g>
+<g id="feedback-from-local">
+<title>Локальное ревью Codex → диспетчер</title>
+<path d="M296.52,-595.82 H462 Q470,-595.82 470,-603.82 V-634" fill="none" stroke="#ae5929" stroke-width="1.5"/>
+<polygon points="470,-642 466,-634 474,-634" fill="#ae5929"/>
+<text x="325.52" y="-603.82" fill="#874220">Требуется исправление</text>
+</g>
+<g id="feedback-from-dev">
+<title>Ревью PR в dev → диспетчер</title>
+<path d="M281.15,-394.26 H492 Q500,-394.26 500,-402.26 V-634" fill="none" stroke="#ae5929" stroke-width="1.5"/>
+<polygon points="500,-642 496,-634 504,-634" fill="#ae5929"/>
+<text x="310.15" y="-402.26" fill="#874220">Требуется исправление</text>
+</g>
+<g id="feedback-from-test">
+<title>Ревью PR в test → диспетчер</title>
+<path d="M263.52,-295.98 H552 Q560,-295.98 560,-303.98 V-634" fill="none" stroke="#ae5929" stroke-width="1.5"/>
+<polygon points="560,-642 556,-634 564,-634" fill="#ae5929"/>
+<text x="292.52" y="-303.98" fill="#874220">Требуется исправление</text>
+</g>
+<g id="feedback-from-main">
+<title>Ревью PR в main → диспетчер</title>
+<path d="M246.28,-114.42 H612 Q620,-114.42 620,-122.42 V-634" fill="none" stroke="#ae5929" stroke-width="1.5"/>
+<polygon points="620,-642 616,-634 624,-634" fill="#ae5929"/>
+<text x="275.28" y="-122.42" fill="#874220">Требуется исправление</text>
+</g>
+</g>
+</g>
+</svg>
+</div>
+<figcaption>Оранжевые стрелки ведут от каждого ревью к диспетчеру. Он возвращает замечания Codex-разработчику в VM. На узком экране схему можно прокрутить горизонтально.</figcaption>
+</figure>
+
+<h2>Участники и ответственность</h2>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Участник</th><th scope="col">Действия</th></tr></thead>
+<tbody>
+<tr><td>Владелец</td><td>Согласует требования, эскизы и критерии приёмки. Вручную разрешает запуск. Подтверждает ручную приёмку в issue, когда она обязательна.</td></tr>
+<tr><td>Диспетчер на Mac</td><td>Управляющая часть оркестратора. Принимает замечания со всех этапов ревью и направляет их на исправление в VM. Для новой задачи фиксирует SHA <code>dev</code>, подготавливает полную историю и checkout выбранных коммитов, отбирает согласованный контекст и обезличенные данные. При повторном запуске фиксирует SHA PR и собирает замечания для него.</td></tr>
+<tr><td>Codex-разработчик в VM</td><td>Реализует задачу или исправляет подтверждённые замечания. Работа ограничена checkout. Скрипт независимо запускает полный набор тестов без сети.</td></tr>
+<tr><td>Codex-ревьюер в VM</td><td>В отдельной сессии проверяет diff относительно общей базы с <code>dev</code> и использует контекст всего проекта. Возвращает список замечаний разработчику.</td></tr>
+<tr><td>Публикатор на Mac</td><td>В целевом процессе прикладывает проверенный патч к ожидаемому коммиту и использует GitHub App для ветки <code>agent/issue-N</code>. Проверяет файлы CI и деплоя по отдельному ручному согласованию. Ключ приложения остаётся на Mac.</td></tr>
+<tr><td>GitHub Actions и Codex</td><td>Запускают CI и ревью PR в <code>dev</code> и <code>test</code>. Развёртывание использует действующий механизм соответствующего окружения после слияния.</td></tr>
+<tr><td>CodeRabbit</td><td>В целевом процессе проверяет релизный PR <code>test → main</code>. Текущие правила ревью действуют до согласованного перехода.</td></tr>
+</tbody>
+</table></div>
+
+<h2>Как замечания возвращаются на исправление</h2>
+<p>Оркестратор ведёт реализацию, тесты и отдельное ревью в VM. Оператор на Mac выбирает задачу, передаёт согласованный контекст и принимает результат. После проверки CI или тестирования замечания фиксируют в issue с SHA и шагами воспроизведения. Запуск доработки и выпуск пока подтверждаются и запускаются оператором. Исправления выполняет Codex-разработчик в VM. После них повторяются тесты и отдельное ревью.</p>
+<ul>
+<li><strong>Локальное ревью Codex.</strong> Перед открытием PR <code>dev → test</code> проверьте полный diff. После каждого подтверждённого замечания внесите исправление, выполните тесты и повторите ревью до устранения замечаний. Этот же цикл обязателен перед каждым push исправлений в <code>dev</code>, включая замечания CodeRabbit. После push проверьте результат CodeRabbit для нового SHA. При работе в VM оркестратор возвращает замечания разработчику в текущий прогон.</li>
+<li><strong>Ревью PR в dev.</strong> Диспетчер готовит новый checkout в постоянной VM на актуальном коммите PR. После исправления проверки повторяются в том же PR.</li>
+<li><strong>Ревью PR в test или main.</strong> Диспетчер направляет замечания в новый checkout постоянной VM. Исправление проходит через PR в <code>dev</code> и затем через <code>test</code>. Если проверенный набор изменений обновился, повторяются CI, ревью соответствующего PR и необходимая приёмка.</li>
+</ul>
+<h3>Повторный прогон для открытого PR в dev</h3>
+<ol>
+<li>Диспетчер фиксирует текущие SHA <code>dev</code> и PR, привязывает к ним логи CI и замечания ревью. Сбой инфраструктуры проверяет повторным запуском CI.</li>
+<li>Codex начинает в отдельном checkout с зафиксированной вершины PR. После исправления скрипт запускает тесты, а независимая сессия проверяет совокупный diff PR. Скрипт возвращает патч только для изменений относительно исходной вершины PR.</li>
+<li>Публикатор сверяет текущую вершину PR с исходным SHA и добавляет коммит в ту же ветку. Если версия успела измениться, результат откладывается до нового запуска на актуальной версии. Force push исключён.</li>
+<li>CI и ревью повторяются на новом коммите того же PR. Зелёные проверки и закрытые замечания на актуальном коммите разрешают слияние в <code>dev</code>.</li>
+</ol>
+<p>После merge <code>dev → test</code> оба хоста ждут успешный push-CI по новому SHA и подтягивают его по расписанию. Ручная приёмка этого SHA нужна перед слиянием в <code>main</code>. Изменение релизного набора требует повторной приёмки.</p>
+
+<h2>Отчёт в GitHub Issue</h2>
+<p>При запуске с <code>--report-issue</code> скрипт создаёт один комментарий на прогон и обновляет его по мере выполнения. Новые статусы появляются сверху, предыдущие сохраняются. Повторный запуск оставляет отдельный комментарий с собственными SHA и результатом. В комментарии фиксируются старт, прохождение предварительных проверок, запуск цикла в VM и итог. Для целевого процесса в ту же историю добавляются ссылка на PR, проверенный SHA, возврат на исправление и результаты выкладки. Пилот записывает только этапы, которые действительно выполняет.</p>
+<p>В GitHub уходят номера, SHA и краткий итог из шаблона. Логи Codex, тестов и патч хранятся локально. При недоступности GitHub история сохраняется в <code>issue-report.md</code>. Для первого прогона без записи в GitHub достаточно опустить <code>--report-issue</code>.</p>
+
+<h2 id="mac-mini-m4">Развернуть постоянный пилот на Mac mini M4</h2>
+<p>Пример конфигурации пилота использует один диск Debian 12 ARM64 в QEMU и отдельный рабочий каталог на каждую задачу. Lima VZ создаёт исходный Debian-диск один раз. После перехода на QEMU он остаётся выключенным. Для новой установки на Mac выделяется 4 vCPU, 6 ГиБ RAM и виртуальный диск 3 ГиБ. Рабочий образ QEMU наследует ёмкость исходного диска Lima. Перед установкой проверьте свободное место на Mac под оба образа, автономный комплект и отчёты. После подготовки Debian проверьте занятое место внутри гостя командой <code>df -h /</code>. <a href="https://support.apple.com/en-us/121555">Спецификация Mac mini M4</a></p>
+<ol>
+<li>Войдите под администратором macOS. Создайте стандартную учётную запись <code>lima-pilot</code> в «Пользователи и группы». Проверьте с Mac доступ к GitHub, к сети нужных серверов и к их проверяемым портам. Установите Homebrew для Apple Silicon в <code>/opt/homebrew</code>. Если Homebrew сообщает об устаревших Command Line Tools, обновите их через настройки macOS перед продолжением.</li>
+<li>Разместите рабочую копию приложения и комплект инфраструктуры у администратора. Откройте Bash в каталоге инфраструктуры и выполните <code>export REMINDER_BOT_REPOSITORY=/path/to/reminder_bot</code>. В Git-копии приложения должны быть нужные коммиты. Контексты задач и проверенные установочные файлы подготовьте отдельно. На новом хосте выпустите новые ключи SSH/SFTP и выполните вход в GitHub и Codex заново. Рабочий диск VM содержит сессию Codex и считается чувствительным.</li>
+<li>Установите инструменты и зафиксируйте их версии. Используйте функцию <code>set_pilot_targets</code> ниже либо передавайте те же параметры в каждой сетевой проверке. Если оба сервиса размещены на одном хосте, задайте один проверенный сетевой адрес для обеих целей.</li>
+</ol>
+<pre><code>uname -m
+brew --prefix
+brew install lima qemu squid gh
+limactl --version
+/opt/homebrew/bin/qemu-system-aarch64 --version
+test -r /opt/homebrew/share/qemu/edk2-aarch64-code.fd
+id lima-pilot
+gh auth status
+git -C "$REMINDER_BOT_REPOSITORY" fetch origin dev
+
+set_pilot_targets() {
+  : "${PILOT_TEST_ENDPOINT:?Укажите IP:порт тестового сервера}"
+  : "${PILOT_PROD_ENDPOINT:?Укажите IP:порт рабочего сервера}"
+  PILOT_TARGETS=(--deny-endpoint "test=$PILOT_TEST_ENDPOINT" --deny-endpoint "prod=$PILOT_PROD_ENDPOINT")
+}</code></pre>
+<details>
+<summary>Что перенести с рабочего Mac</summary>
+<ul>
+<li>Для подготовки хоста используйте <code>run_lima_pilot_admin.sh</code>, <code>setup_lima_pilot.py</code>, <code>install_pilot_pf_admin.sh</code> и каталог <code>scripts/lima-pilot-firewall/</code>.</li>
+<li>Для постоянной VM используйте <code>run_single_nic_pilot_admin.sh</code>, <code>setup_single_nic_pilot.py</code> и <code>login_pilot_codex_admin.sh</code>.</li>
+<li>Для задачи используйте <code>run_isolated_issue.sh</code>, <code>fetch_pilot_artifacts_sftp.sh</code> и согласованный Markdown-контекст. Для <code>--sftp</code> заранее подготовьте отдельную учётную запись и ключ для номера задачи.</li>
+<li>Офлайн-комплект Python и помощников Codex со сверенным <code>SHA256SUMS</code>. Остальные программы устанавливаются на новом Mac.</li>
+</ul>
+<p>Указанные скрипты находятся в <code>scripts/</code>. На новом Mac заново создаются ключи, настройки SSH и UID-зависимый профиль PF. Прежние переменные окружения, профили авторизации, базы бота и рабочий диск VM в комплект не входят.</p>
+</details>
+<p>Задайте <code>PILOT_TEST_ENDPOINT</code> и <code>PILOT_PROD_ENDPOINT</code> по фактической инфраструктуре. В примерах Bash значения представляют собой <code>IP:порт</code>, например SSH-порт <code>22</code>. Подтвердите с Mac, что выбранные цели действительно доступны. Тогда отказ из гостя подтверждает фильтрацию.</p>
+<h3>1. Подготовить Debian и защиту хоста</h3>
+<p>Настройте <a href="#squid-setup">Squid и LaunchAgent</a> под администратором. Подготовьте Debian, пока установщик пакетов может скачать зависимости, и затем примените PF. Запускайте административные скрипты из интерактивного терминала. Каждый сам запросит <code>sudo</code>. При включении PF сохраните резервную копию конфигурации и токен enable из отчёта. Учтите правила VPN и других сервисов Mac.</p>
+<pre><code>set_pilot_targets
+mkdir -p .tmp/pilot-setup
+read -r -p 'Проверенный тег релиза Codex: ' CODEX_RELEASE
+gh release download "$CODEX_RELEASE" --repo openai/codex \
+  --pattern codex-aarch64-unknown-linux-musl.tar.gz --dir .tmp/pilot-setup
+bash scripts/run_lima_pilot_admin.sh --prepare-only \
+  --codex-archive .tmp/pilot-setup/codex-aarch64-unknown-linux-musl.tar.gz
+bash scripts/install_pilot_pf_admin.sh
+bash scripts/run_lima_pilot_admin.sh --load-pf</code></pre>
+<p>Установщик создаёт <code>reminder-pilot-base</code> под <code>lima-pilot</code>, фиксирует SSH на <code>127.0.0.1:61920</code>, устанавливает пакеты Debian, версию Codex для Linux ARM64, правила <code>nftables</code> и зависимости из <code>origin/dev</code>. Используйте <code>--requirements-ref</code> для утверждённого SHA и <code>--codex-archive</code> для конкретного проверенного архива. С первым пробным запуском используйте комплект одного выпуска. До переноса диска оставьте Lima запущенной и без сессии Codex. <a href="https://github.com/openai/codex/releases">Артефакты Codex</a></p>
+<h3>2. Перевести Debian на один адаптер QEMU</h3>
+<pre><code>bash scripts/run_single_nic_pilot_admin.sh --apply "${PILOT_TARGETS[@]}"
+bash scripts/run_single_nic_pilot_admin.sh --install-ssh-proxy "${PILOT_TARGETS[@]}"
+bash scripts/run_single_nic_pilot_admin.sh --verify-only "${PILOT_TARGETS[@]}"</code></pre>
+<p><code>--apply</code> один раз останавливает Lima, переносит её RAW-диск в <code>/Users/lima-pilot/reminder-pilot-qemu/debian.qcow2</code> и запускает QEMU с одним адаптером. Оба режима используют один локальный SSH-порт. Если <code>--apply</code> прервался на проверке HTTPS CONNECT после запуска QEMU, установите SSH-прокси вторым вызовом. Для ошибки создания диска, загрузки или SSH сначала откройте отчёт и <code>serial.log</code>. Повторный <code>--apply</code> откажется перезаписывать рабочий диск.</p>
+<pre><code>Codex в Debian → 127.0.0.1:13128 (Debian)
+→ обратный SSH-туннель → 127.0.0.1:3128 (Mac)
+→ Squid → разрешённые HTTPS-имена</code></pre>
+<p>Гостевой <code>nftables</code> ограничивает исходящий трафик. Вне гостя QEMU <code>restrict=on</code> ограничивает маршруты, а PF проверяет соединения выделенного UID. Squid разрешает только нужные имена HTTPS CONNECT и сам разрешает их DNS. Подтвердите отсутствие прямого Интернета, прямого DNS и доступа с VM к Mac, test и prod. Пробный CONNECT к разрешённым именам должен вернуть <code>200</code>, к контрольному запрещённому имени — <code>403</code>. <a href="https://www.qemu.org/docs/master/system/invocation.html#network-options">Параметры сети QEMU</a> · <a href="https://lima-vm.io/docs/config/plain/">Режим Lima plain</a></p>
+<h4>Уменьшить диски старой установки</h4>
+<p>Размер нового диска при установке — не более 3 ГиБ. Для существующей установки оставьте два постоянных диска. Подготовьте базовый RAW на 2 ГиБ, если его файловая система помещается с запасом, и рабочий QCOW2 на 3 ГиБ. Каждую копию делайте со штатно выключенной исходной VM, в отдельном ARM64 Debian с пакетами <code>fdisk</code> и <code>e2fsprogs</code>. Подключите исходный диск вторым устройством только для чтения и пустой целевой диск третьим устройством. Перед запуском проверьте пути через <code>lsblk -o NAME,SIZE,RO,FSTYPE,MOUNTPOINTS</code>.</p>
+<pre><code># В отдельной Debian VM. /dev/vda — её собственная система.
+sudo bash copy_pilot_disk_guest.sh /dev/vdb /dev/vdc</code></pre>
+<p>На Mac после остановки обеих VM можно автоматически подготовить обе копии. Команда загружает временную QEMU с наложением поверх базы, подключает диски по очереди, проверяет загрузку каждой уменьшенной копии и сохраняет результат в отдельном каталоге.</p>
+<pre><code>bash scripts/compact_pilot_disks_admin.sh
+bash scripts/compact_pilot_disks_admin.sh --activate compact.XXXXXX</code></pre>
+<p>Во второй команде подставьте имя каталога, которое напечатает первая. Скрипт копирует GPT, загрузочный раздел и корневую систему, сохраняя идентификаторы. Старые рабочие деревья и артефакты исключаются. При переключении прежние образы и конфигурация Lima сохраняются рядом с новыми с суффиксом <code>.before-compact.XXXXXX</code>. После переключения проверьте свободное место в рабочей VM, изоляцию сети, SFTP и ответ Codex. Рабочий образ можно повторно получить из базы через <code>--apply</code> после отдельного сохранения прежнего рабочего образа. После пересоздания рабочего диска заново настройте прокси и SSH контроллера и выполните вход в Codex.</p>
+<p>Для приёмки выключите и снова запустите гостевую систему. Проверьте подключение оркестратора, выполните синтетическую задачу с тестами и отдельным ревью. Повторно подключитесь через <code>--attach</code> и сверьте контрольную сумму патча.</p>
+<h3>3. Подготовить Python 3.12 и войти в Codex</h3>
+<p>Для полного цикла требуется <code>/opt/reminder-pilot/venv-ci312</code>, рабочий <code>bwrap</code> и ARM64-помощники <code>codex-code-mode-host</code> и <code>codex-exec-server</code> из того же релиза, что CLI. Системного Python Debian 12 и обычного <code>venv</code> хватает для первичной проверки, полный цикл использует Python 3.12. Подготовьте автономный комплект в закрытом каталоге, например <code>.tmp/pilot-setup/offline/</code>. Он содержит три архива помощников и Python, <code>bubblewrap.deb</code>, <code>requirements.txt</code> и каталог <code>wheels</code>. Переносите комплект доверенным способом и сверяйте контрольные суммы, включая колёса. Сформируйте и передайте контрольный список с исходного Mac по отдельному доверенному каналу. Проверьте контрольные суммы всех компонентов, совместимость архитектуры и соответствие <code>requirements.txt</code> в Debian. Установите проверенные компоненты внутри гостевой системы до запуска оркестратора. Способ установки зависит от подготовленного автономного комплекта. При смене release Codex или зависимостей соберите и утвердите совместимый комплект, а также обновите контрольные суммы поставки.</p>
+<pre><code># На исходном Mac в каталоге автономного комплекта до переноса.
+shasum -a 256 ./*.tar.gz ./bubblewrap.deb ./requirements.txt ./wheels/*.whl &gt; SHA256SUMS
+
+# На Mac mini из корня проекта.
+(cd .tmp/pilot-setup/offline &amp;&amp; shasum -a 256 -c SHA256SUMS)
+
+# Только после сверки и установки комплекта в гостевой системе.
+read -r -p 'Модель для проверки: ' PILOT_MODEL
+bash scripts/login_pilot_codex_admin.sh
+bash scripts/run_single_nic_pilot_admin.sh --ensure-running
+bash scripts/run_single_nic_pilot_admin.sh --codex-smoke-only \
+  --model "$PILOT_MODEL" --reasoning-effort medium --timeout-seconds 180</code></pre>
+<p>Код устройства вводят в браузере на Mac. Вход сохраняется в домашнем каталоге <code>reminder-pilot</code> на рабочем диске Debian. В паузе между задачами выполните <code>bash scripts/run_single_nic_pilot_admin.sh --restart-existing</code>, затем повторите сетевую проверку и запрос модели. Успех подтверждает <code>Logged in using ChatGPT</code> и фактический ответ <code>PILOT_OK</code>. После перезапуска самого Mac войдите в сессию владельца Squid LaunchAgent и повторите этот запуск. Для автозапуска QEMU и запуска задач без пароля Mac используйте установку службы ниже. <a href="https://developers.openai.com/codex/auth/">Вход в Codex</a></p>
+<h3>Постоянная служба QEMU на Mac</h3>
+<p>После подготовки QEMU, установки SSH-прокси и завершения всех текущих задач запустите в интерактивном терминале:</p>
+<pre><code>bash scripts/install_pilot_vm_service_admin.sh</code></pre>
+<p>Установщик один раз запрашивает административный доступ на Mac, штатно останавливает прежний процесс и регистрирует <code>org.reminderbot.qemu-vm</code> в <code>launchd</code>. Служба проверяет активный PF и подключение профиля <code>reminder-pilot</code> перед каждым запуском QEMU от <code>lima-pilot</code>. Диагностика сохраняется в <code>/var/log/reminderbot-qemu.log</code>. Если macOS сбросила правила, загрузите существующий профиль командой <code>bash scripts/run_lima_pilot_admin.sh --load-pf</code> из локального терминала. Для вызовов Codex по-прежнему нужен Squid и действующий SSH-прокси.</p>
+<p>Оркестратор подключается через отдельный ключ <code>~/.ssh/reminder-pilot-controller</code> с закреплённым ключом хоста. Этот ключ даёт оператору административный доступ внутри Debian и хранится только на Mac. Для ключа отключены TTY, перенаправление портов и SSH-агента. Модель продолжает работать от <code>reminder-pilot</code>, артефакты выдаются через отдельный SFTP-ключ задачи.</p>
+<pre><code>bash scripts/pilot_controller_ssh.sh 'sudo -n true'
+bash scripts/run_single_nic_pilot_admin.sh --verify-only "${PILOT_TARGETS[@]}"</code></pre>
+<p>Первая команда проверяет подключение без пароля Mac. Вторая проверяет сетевую изоляцию после смены способа запуска и запрашивает административный доступ. Для прямого запуска оркестратора используйте <code>--qemu-service --sftp</code> после подготовки SFTP для задачи. Проверка запуска после перезагрузки Mac входит в приёмку.</p>
+
+<p>Проверить загрузку отдельно от установки можно командой <code>bash scripts/install_pilot_vm_service_admin.sh --status</code>. Она показывает состояние <code>launchd</code>, доступность локального порта, готовность SSH и состояние Debian. Если SSH ещё не отвечает, <code>--boot-log</code> покажет последние строки консоли QEMU из локального терминала с <code>sudo</code>.</p>
+
+<p>Squid должен запускаться после появления DNS на Mac. Для существующего профиля <code>org.reminderbot.pilot-squid</code> скрипт <code>scripts/prepare_pilot_squid_launchagent.py</code> создаёт копию LaunchAgent с проверкой готовности DNS. Список разрешённых доменов остаётся в конфигурации Squid.</p>
+<p>После первого запуска постоянной QEMU установщик проверяет сохранённый Netplan и отключает опрос облачных метаданных через <code>/etc/cloud/cloud-init.disabled</code> внутри рабочего Debian. В локальной сети QEMU эти адреса недоступны и задерживают запуск SSH. Базовый образ Lima сохраняет <code>cloud-init</code> для начальной настройки.</p>
+
+<h3>4. Запустить оркестратор и принять артефакты</h3>
+<ol>
+<li>Зафиксируйте номер issue, исходный SHA <code>dev</code> либо точный <code>head</code> PR, контрольную сумму согласованного Markdown-контекста, разрешённые пути и лимит раундов. В гостя передаются выбранные Git-объекты и контекст. Используйте фикстуры проекта для тестов.</li>
+<li>Для своей задачи подготовьте параметры <a href="../scripts/run_isolated_issue.sh">оркестратора</a>. Укажите номер issue, исходный SHA, файл контекста, цели сетевой проверки и допустимые пути патча. Настройте выделенную учётную запись SFTP с отдельным ключом и отдельным chroot. Сама VM остаётся прежней. Для повторного прогона того же входа используйте <code>--resume</code>. Для исправления другой вершины PR зафиксируйте новый вход и заведите новое рабочее состояние.</li>
+<li>Проверьте открытие существующего артефакта на чтение и отказ для записи, SSH shell и каталогов других задач. Размещайте тестовый артефакт другого issue при приёмке нового хоста. Скрипт создаёт рабочий каталог <code>/var/lib/reminder-pilot/tasks/&lt;issue&gt;/work</code> и удерживает блокировку на время реализации, тестов и ревью. Тесты выполняются в сетевом пространстве с одним loopback.</li>
+<li>Примите результат по <code>run.txt</code>, <code>tests.log</code>, <code>review.json</code> и <code>change.patch</code> в <code>.tmp/isolated-issue-runs/issue-&lt;номер&gt;.*/</code>. Проверьте SHA, список файлов, прохождение тестов и отсутствие замечаний, затем выполните <code>git apply --check</code> в отдельном checkout на исходном SHA.</li>
+</ol>
+<p>До запуска оркестратора повторите <code>--verify-only</code> с массивом <code>PILOT_TARGETS</code> для фактических адресов и портов. Если оба окружения на одном хосте, адрес может совпадать.</p>
+<p>После подготовки SFTP задайте <code>ISSUE</code>, <code>BASE_SHA</code> и <code>CONTEXT</code>. Используйте номер задачи, полный SHA и путь к согласованному файлу.</p>
+<pre><code>bash scripts/run_isolated_issue.sh --qemu-service --sftp --max-rounds 6 \
+  reminder-pilot-base "$ISSUE" "$BASE_SHA" "$CONTEXT"</code></pre>
+<p>В режиме QEMU модель, тесты и ревью работают в службе <code>systemd</code> внутри Debian. При обрыве SSH оркестратор переподключается и читает журнал с последнего обработанного этапа. После закрытия терминала подключитесь к тому же прогону, указав имя каталога из строки <code>Artifacts</code>.</p>
+<pre><code>bash scripts/run_isolated_issue.sh --qemu-service --sftp --attach "$RUN" \
+  reminder-pilot-base "$ISSUE" "$BASE_SHA" "$CONTEXT"
+bash scripts/run_isolated_issue.sh --qemu-service --sftp --restart-model "$RUN" \
+  reminder-pilot-base "$ISSUE" "$BASE_SHA" "$CONTEXT"</code></pre>
+<p><code>--restart-model</code> останавливает прежний прогон в Debian и запускает новую сессию модели на том же SHA с накопленными правками. Это также можно сделать после перезапуска гостевой VM. Если связь оборвалась во время первоначальной передачи контекста и Git-объектов, запустите <code>--resume</code> с теми же входными данными.</p>
+<p>Оператор на Mac публикует принятый патч после подтверждения. Релиз проходит через <code>dev → test → main</code>. Сверьте успешный CI и ревью по актуальному <code>head</code>, <code>installed</code> и отсутствие <code>pending</code> на основном хосте, затем ответ активного test-бота на <code>/start</code>. На резервном хосте проверьте готовность без запуска бота. Подтверждённый <code>main</code> выкладывает штатный GitHub Actions runner. <a href="HOST_MIGRATION.md">Приёмка релиза</a> · <a href="PI_SERVICES.md">Проверка резервного узла</a></p>
+<p>Если для выпуска используется отдельная HTTPS-страница подтверждения, ограничьте доступ администраторами с MFA. Проверьте, что из гостевой VM эта страница недоступна.</p>
+<p><strong>Готовность нового Mac.</strong> Сохраните версии инструментов, состояние PF, отчёт <code>--verify-only</code>, успешный <code>PILOT_OK</code> после перезапуска, отчёт SFTP и артефакты первого согласованного прогона. Это критерии завершения установки на отдельном Mac mini.</p>
+
+<h2 id="macos-vm-network">Настройка сети и диагностика</h2>
+<details open>
+<summary>Дополнительные команды для Squid, PF и исходной Lima</summary>
+<p>Для варианта с выделенным сетевым интерфейсом разрешённый маршрут проходит через <code>Codex в VM → &lt;адрес шлюза&gt;:3128 → Squid на Mac → OpenAI</code>. Squid ограничивает цели HTTPS CONNECT. На macOS для фильтрации соединений используется штатный <code>pf</code>. В гостевом Debian используется <code>nftables</code>. Тесты проекта остаются в отдельном сетевом пространстве без доступа к прокси.</p>
+
+<p>Здесь собраны вспомогательные команды. Для установки используйте <a href="#mac-mini-m4">основную последовательность для Mac mini</a>.</p>
+
+<h3 id="squid-setup">Настроить Squid на Mac</h3>
+<p>Создайте <code>.tmp/pilot-setup/squid.conf</code> в копии проекта на Mac. Squid слушает только loopback и напрямую подключается к указанным доменам. Разрешены только метод CONNECT и TCP 443. DNS имени назначения выполняет Squid на Mac. TLS остаётся сквозным.</p>
+<pre><code># Слушатель доступен только на loopback Mac. Для Lima VZ проверьте адрес виртуального шлюза.
+http_port 127.0.0.1:3128
+# Имя этого экземпляра Squid для служебных сообщений.
+visible_hostname reminder-pilot-proxy
+# Ключ -N удерживает Squid в foreground. Процессом управляет launchd.
+pid_filename none
+# launchd сохраняет stderr и stdout в два отдельных локальных журнала.
+cache_log /dev/stderr
+access_log stdio:/dev/stdout
+
+# Источник, который видит Squid. В режиме Lima VZ прокси-соединение приходит с loopback Mac.
+acl local_client src 127.0.0.1/32
+# Точные имена из запроса CONNECT. Ключ -n отключает обратный DNS для запроса по IP.
+acl codex_hosts dstdomain -n auth.openai.com chatgpt.com
+# Порт назначения удалённого сервера. Порт самого прокси указан в http_port.
+acl tls_port port 443
+# Разрешаем только создание TCP-туннеля CONNECT.
+acl tunnel method CONNECT
+# Squid на Mac разрешает имя назначения и проверяет IP по списку сетей ниже.
+# Блокируем, например, туннель к разрешённому имени, которое разрешилось в адрес локальной сети.
+acl private_destinations dst 0.0.0.0/8 10.0.0.0/8 100.64.0.0/10 127.0.0.0/8 169.254.0.0/16 172.16.0.0/12 192.168.0.0/16
+acl private_destinations dst ::/128 ::1/128 fc00::/7 fe80::/10
+
+# http_access проверяется сверху вниз. Первое совпавшее правило решает судьбу запроса.
+# Знак ! отрицает условие. Эти четыре deny отсекают чужой источник, метод, порт и домен.
+http_access deny !local_client
+http_access deny !tunnel
+http_access deny !tls_port
+http_access deny !codex_hosts
+# Проверка IP действует и для имён из списка codex_hosts.
+http_access deny private_destinations
+# Все ACL в одной строке должны совпасть: loopback, CONNECT, TCP 443 и разрешённое имя.
+http_access allow local_client tunnel tls_port codex_hosts
+# Запрет по умолчанию для любого оставшегося запроса.
+http_access deny all
+# Отключаем кэширование ответов в этом экземпляре Squid.
+cache deny all</code></pre>
+<p>Один раз установите пользовательский LaunchAgent под той учётной записью macOS, под которой будет работать Squid. Он запускает Squid при входе в macOS и перезапускает его при выходе процесса. Если прежний Squid уже работает в терминале на порту 3128, остановите именно тот процесс после проверки нового конфига и перед <code>launchctl bootstrap</code>.</p>
+<pre><code>brew install squid
+PILOT_SQUID="$(brew --prefix squid)/sbin/squid"
+"$PILOT_SQUID" -k parse -f "$PWD/.tmp/pilot-setup/squid.conf"
+
+(
+set -eu
+umask 077
+support="$HOME/Library/Application Support/ReminderPilot/Squid"
+logs="$HOME/Library/Logs/ReminderPilot"
+agent="$HOME/Library/LaunchAgents/org.reminderbot.pilot-squid.plist"
+mkdir -p "$support" "$logs" "$HOME/Library/LaunchAgents"
+install -m 600 "$PWD/.tmp/pilot-setup/squid.conf" "$support/squid.conf"
+python3 - "$PILOT_SQUID" "$support/squid.conf" "$logs" "$agent" &lt;&lt;'PY'
+import plistlib
+import sys
+from pathlib import Path
+
+squid, config, logs, plist = sys.argv[1:]
+with Path(plist).open("wb") as stream:
+    plistlib.dump({
+        "Label": "org.reminderbot.pilot-squid",
+        "ProgramArguments": [squid, "-N", "-f", config],
+        "RunAtLoad": True,
+        "KeepAlive": True,
+        "StandardOutPath": str(Path(logs) / "squid-access.log"),
+        "StandardErrorPath": str(Path(logs) / "squid-error.log"),
+        "Umask": 0o077,
+    }, stream)
+PY
+plutil -lint "$agent"
+launchctl bootstrap "gui/$(id -u)" "$agent"
+)</code></pre>
+<p>Squid видит имя и порт из CONNECT. Содержимое HTTPS внутри туннеля остаётся зашифрованным. В журнале запросов ищите разрешённые туннели и отказы. Прямые подключения из VM проходят мимо Squid, их блокируют и проверяют отдельно через PF на Mac и nftables в Debian.</p>
+<p>Проверьте состояние службы через <code>launchctl print gui/$(id -u)/org.reminderbot.pilot-squid</code> и слушатель на Mac через <code>lsof -nP -iTCP:3128 -sTCP:LISTEN</code>, что порт слушает только <code>127.0.0.1</code> и Squid работает под другим UID. Начальный список доменов проверяется реальным входом и коротким запросом Codex. Если Squid отказывает в подключении, сверяйте точный домен с документацией сервиса перед изменением ACL. <a href="https://www.squid-cache.org/Doc/config/acl/">Правила ACL Squid</a> · <a href="https://help.openai.com/en/articles/9247338-network-recommendations-for-chatgpt-errors-on-web-and-apps">Сетевые требования OpenAI</a></p>
+
+<h3>3. Настроить ограничение PF для выделенного UID</h3>
+<p>Этот вариант проверяется на одноразовой VM без авторизации и данных проекта. Под выделенным пользователем зарезервируйте конкретный локальный SSH-порт, например <code>61920</code>. Узнайте фактический порт через <code>limactl list</code> и убедитесь, что на порту слушает именно Lima. У SSH-порта и прокси разные назначения: первый нужен для управления VM с Mac, второй — для выхода Codex.</p>
+<pre><code># Выполняет администратор Mac. Этот профиль рассчитан на SSH-порт 61920.
+(
+set -eu
+mkdir -p .tmp/pilot-setup
+PILOT_VM_USER=lima-pilot
+PILOT_SSH_PORT=61920
+PILOT_UID="$(id -u "$PILOT_VM_USER")"
+test "$PILOT_UID" -ne 0
+test "$PILOT_UID" -ne "$(id -u)"
+lsof -nP -iTCP:"$PILOT_SSH_PORT" -sTCP:LISTEN
+
+sed "s/@PILOT_UID@/$PILOT_UID/g" scripts/lima-pilot-firewall/reminder-pilot.pf.in \
+  &gt; .tmp/pilot-setup/reminder-pilot.pf
+sudo /sbin/pfctl -n -f .tmp/pilot-setup/reminder-pilot.pf
+)</code></pre>
+<p>Первое правило пропускает ответы локального SSH-слушателя Lima только по loopback и только от выделенного UID.</p>
+<p>Выполняйте блок с проверенными значениями. Если какая-либо проверка не проходит, остановитесь до установки правил. Перед правкой проверьте <code>man pf.conf</code> на этом Mac. Если активная конфигурация обходится без фильтрации на <code>lo0</code> через <code>set skip on lo0</code>, этот профиль не ограничит другие локальные порты Mac. Используйте отдельный фильтрующий шлюз или согласуйте изменение общей настройки PF с администратором Mac. Сначала сохраните текущий ruleset и учтите динамические правила VPN и системных служб.</p>
+<pre><code>PF_BACKUP="/etc/pf.conf.reminder-pilot.$(date +%Y%m%d-%H%M%S)"
+sudo cp -p /etc/pf.conf "$PF_BACKUP"
+sudo install -o root -g wheel -m 644 .tmp/pilot-setup/reminder-pilot.pf   /etc/pf.anchors/reminder-pilot
+SUDO_EDITOR=/usr/bin/nano sudo -e /etc/pf.conf</code></pre>
+<p>В секции фильтрации перед общими правилами и <code>anchor "com.apple/*"</code> добавьте две строки. Остальные строки сохраните:</p>
+<pre><code>anchor "reminder-pilot" quick
+load anchor "reminder-pilot" from "/etc/pf.anchors/reminder-pilot"</code></pre>
+<p>Синтаксис проверяется до загрузки. Остановите клон перед первой загрузкой, чтобы старые соединения не исказили проверку. Перезагрузка основного ruleset может затронуть динамические anchors. Выполняйте её с локальной консоли Mac в согласованное окно.</p>
+<pre><code>(
+set -e
+sudo /sbin/pfctl -n -f /etc/pf.conf
+sudo /sbin/pfctl -f /etc/pf.conf
+sudo /sbin/pfctl -E
+sudo /sbin/pfctl -s info
+sudo /sbin/pfctl -a reminder-pilot -vvs rules
+)</code></pre>
+<p>Сохраните токен, напечатанный <code>pfctl -E</code>, если взяли собственную ссылку на включённый PF. Для остановки пилота сначала остановите VM. Затем снимите правила только этого anchor командой <code>sudo /sbin/pfctl -a reminder-pilot -F rules</code> и удалите две добавленные строки из <code>/etc/pf.conf</code>. После проверки синтаксиса перезагрузите основной ruleset в согласованное окно. Если использовали <code>-E</code>, освободите только свой токен через <code>sudo /sbin/pfctl -X "$PF_TOKEN"</code>. <a href="https://pages.nist.gov/macos_security/guidance-example.pdf">Рекомендации по PF на macOS</a></p>
+
+<h4>Независимая фильтрация на сетевом интерфейсе</h4>
+<p>У Lima VZ отдельно проверьте доступность встроенного DNS виртуального шлюза. Фильтрация по UID может ограничить прямые соединения и сохранить доступ к DNS. Параметр <code>networkOpts.hostLoopback: false</code> влияет на доступ к Squid на loopback. Перед изменением проверьте оба маршрута. <a href="https://lima-vm.io/docs/config/network/user/">Сеть Lima</a></p>
+<p>Шаблон <a href="../scripts/lima-pilot-firewall/reminder-pilot-interface.pf.in">PF для выделенного интерфейса</a> рассчитан на отдельный сегмент со статическими адресами. Условный пример — <code>192.0.2.2</code> для Mac и <code>192.0.2.15</code> для Debian. Подставьте адреса своей изолированной сети в согласованные шаблоны. Перед применением требуется подтвердить, что это единственный сетевой путь VM и что PF видит пакеты на выбранном интерфейсе. При конфликте подсетей выберите свободную и обновите адреса в PF, <code>nftables</code>, Squid, обёртке Codex и проверках. Простое добавление интерфейса к текущей VM оставит старый путь через usernet.</p>
+<p>Подставьте имя выделенного интерфейса вместо <code>@PILOT_IF@</code>. Squid должен слушать на адресе Mac в выделенном сегменте и принимать запросы только от IP гостя с действующим списком разрешённых доменов. Шаблон пропускает подключения гостя к Squid по TCP 3128 и SSH с Mac к VM по TCP 22. Остальной IP-трафик на интерфейсе блокируется, включая DNS и IPv6. Проверьте синтаксис до загрузки и подтвердите правила пробами из VM с гостевым фильтром и с временной диагностической меткой. Шаблон рассчитан на новую топологию и пока проверен по синтаксису.</p>
+
+<h3>5. Где искать причину сбоя</h3>
+<ul>
+<li>Для первичной загрузки Debian используйте <code>.tmp/lima-pilot-validation/run-*/report.md</code> и <code>provision.log</code>. Для QEMU откройте <code>.tmp/lima-pilot-validation/qemu.*/report.log</code> и <code>/Users/lima-pilot/reminder-pilot-qemu/serial.log</code>.</li>
+<li>Если SSH слушает на <code>61920</code>, проверьте владельца процесса и совпадение host key. Не запускайте Lima, пока порт занят рабочей QEMU.</li>
+<li>Если SSH работает, а прокси не отвечает, проверьте Squid на Mac и LaunchDaemon <code>org.reminderbot.qemu-proxy</code>. Затем повторите <code>--verify-only</code> и сравните положительные CONNECT и отказы.</li>
+<li>Если Codex вошёл, а проба не отвечает, сначала сверяйте запросы и отказы Squid. Если проба успешна, а падают проектные тесты, откройте <code>tests.log</code>. Если сбой происходит до первого раунда, проверьте соответствие комплекта Python и помощников версии Codex и тест песочницы из отдельного checkout.</li>
+<li>Если гостевой прогон завершился, а SFTP не вернул файлы, проверьте <code>report.log</code>, имя учётной записи, привязку ключа к issue и гостевой manifest. Сохраните исходный каталог артефактов в VM для разбора.</li>
+</ul>
+
+</details>
+<p><a href="../scripts/run_isolated_issue.sh">Скрипт пилота</a> · <a href="https://lima-vm.io/docs/config/plain/">Lima plain mode</a> · <a href="https://github.com/openai/codex#installing-and-running-codex-cli">Установка Codex CLI</a></p>
+</main>
+</body>
+</html>

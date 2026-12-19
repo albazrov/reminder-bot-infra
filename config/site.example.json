@@ -1,0 +1,20 @@
+{
+  "repository": "example-owner/reminder_bot",
+  "project_number": 1,
+  "checkout": "/path/to/reminder_bot",
+  "debian_host": "debian.example.net",
+  "pi_host": "standby.example.net",
+  "test_root": "/srv/reminder_bot",
+  "prod_root": "/srv/reminderbot-production",
+  "mirror_root": "/srv/reminderbot-mirrors",
+  "usb_mount": "/mnt/external_data",
+  "usb_uuid": "00000000-0000-0000-0000-000000000000",
+  "timezone": "Europe/Berlin",
+  "usb_times": [
+    "03:17",
+    "15:17"
+  ],
+  "vm_ssh_port": 61920,
+  "vm_test_endpoint": "192.0.2.10:22",
+  "vm_prod_endpoint": "192.0.2.11:22"
+}

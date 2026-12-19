@@ -1,0 +1,10 @@
+[Unit]
+Description=Local prod export for the USB backup account
+
+[Socket]
+ListenStream=/run/reminderbot-usb-export.sock
+SocketUser=reminderbot-backup
+SocketMode=0600
+Accept=yes
+MaxConnections=1
+RemoveOnStop=yes

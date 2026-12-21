@@ -33,6 +33,7 @@ HOST_FILES = (
     "schedule_config.json", "reminder_bot_schedule_config.json", ".env", ".runtime", "venv", ".venv",
 )
 BOOTSTRAP_ASSETS = (
+    "prune_test_releases.py",
     "bootstrap_debian.py", "prepare_host.sh", "deploy_test.sh", "test_release.py", "refresh_test_debian.sh", "prepare_test_start.py",
 )
 UNITS = (

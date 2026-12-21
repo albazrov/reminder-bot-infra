@@ -18,11 +18,11 @@
     },
     "docs/DEBIAN_BOOTSTRAP_AND_PROD.md": {
       "mode": "0644",
-      "sha256": "e9f4b98814028c7362bb3e4d7a841a142553f9d752eb65baab6fa53cc59c03e0"
+      "sha256": "de3890ccc401daec893ea4bff8a128f675790689e9d044925300e4c54b9f7f74"
     },
     "docs/HOST_MIGRATION.md": {
       "mode": "0644",
-      "sha256": "ac9859666d36cd99e161f9aeec16f3057f7efb030492537c8d7e757acb7af571"
+      "sha256": "fc81231ca052ffcdd8b5226eb2a302a5a124fc61150490aef86b16de024c463d"
     },
     "docs/ISSUE_TO_DEPLOY_PROCESS.html": {
       "mode": "0644",
@@ -78,7 +78,7 @@
     },
     "scripts/bootstrap_debian.py": {
       "mode": "0755",
-      "sha256": "26990b028db54a67656cb3637b130a6384a06ebfa2026aefeb6415bf1d1f3874"
+      "sha256": "3dae21e0f4e7e2542ad900d3e7833a6142af0dccabba64418e89bb2d74bec8b1"
     },
     "scripts/check_publication.py": {
       "mode": "0644",
@@ -98,7 +98,7 @@
     },
     "scripts/configure_site.py": {
       "mode": "0644",
-      "sha256": "9d4d62525e2685b0110eb66ee2f39e38c9a55818917bfd49f647fa92e30f8e13"
+      "sha256": "e29adb7b84cd763fc0ece75d71da9d34497c3a8c13d0a730e447d29f86e26f73"
     },
     "scripts/copy_pilot_disk_guest.sh": {
       "mode": "0755",
@@ -180,6 +180,10 @@
       "mode": "0644",
       "sha256": "5eb71c64e14bbb818f1139f95e8edd346e592358fe7f80ad6609b1b8b2084b33"
     },
+    "scripts/prune_test_releases.py": {
+      "mode": "0644",
+      "sha256": "22f3d268633c2379ced42b3e6bb7a2f8e474d5f4caf59908b7d3d239c5813ca2"
+    },
     "scripts/raspberry_mirror.py": {
       "mode": "0755",
       "sha256": "c75fdbebac7a2c104040c29bd93aa8a2d3d9290c8b3dc9281d95024ba91be8da"
@@ -190,7 +194,7 @@
     },
     "scripts/refresh_test_debian.sh": {
       "mode": "0755",
-      "sha256": "0639e4c155e74eed3e1b7a42b992733a045846362220b384e30a84e1fbe11510"
+      "sha256": "f1d3c5a3d0b3cbb464564b12ee6ea99bc9234b8bda46f093324274ee1853c1ee"
     },
     "scripts/refresh_test_raspberry.sh": {
       "mode": "0755",
@@ -315,6 +319,10 @@
     "tests/test_project_status_sync.py": {
       "mode": "0644",
       "sha256": "a195747567c32b664af1bf5c08c4ab6801f8c76c0e90a187f2694915b388a745"
+    },
+    "tests/test_prune_test_releases.py": {
+      "mode": "0644",
+      "sha256": "bb91427d19b3d418c4f4508f8c113a40a822153631377ce65ec47429ae8c4790"
     },
     "tests/test_raspberry_mirror.py": {
       "mode": "0644",

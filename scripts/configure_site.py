@@ -47,6 +47,7 @@ PAYLOAD = (
     "scripts/prepare_test_start.py",
     "scripts/raspberry_mirror.py",
     "scripts/refresh_prod_debian.py",
+    "scripts/prune_test_releases.py",
     "scripts/refresh_test_debian.sh",
     "scripts/repair_single_nic_proxy_admin.sh",
     "scripts/request_prod_deploy.sh",

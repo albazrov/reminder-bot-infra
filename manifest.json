@@ -10,7 +10,7 @@
     },
     "README.md": {
       "mode": "0644",
-      "sha256": "acb2c50cf437824b5d9c498ff3184fb8502fe50fabed0db73399ad011f2af8ae"
+      "sha256": "e71fdc2bee310b25711da24737d15e4124962437cf0f02a0b81222d49c73d403"
     },
     "config/site.example.json": {
       "mode": "0644",
@@ -18,7 +18,7 @@
     },
     "docs/DEBIAN_BOOTSTRAP_AND_PROD.md": {
       "mode": "0644",
-      "sha256": "de3890ccc401daec893ea4bff8a128f675790689e9d044925300e4c54b9f7f74"
+      "sha256": "40d9e831a584fe254d48366d4ee7684b924d5904700de7479c3e12435771c03b"
     },
     "docs/HOST_MIGRATION.md": {
       "mode": "0644",
@@ -34,7 +34,7 @@
     },
     "docs/PROD_DEPLOY_DEBIAN.md": {
       "mode": "0644",
-      "sha256": "85a217677a8677e611d3a4edd1d01d6841c890a84707dc0b53c5be1117f7db50"
+      "sha256": "18dd37742e7f8a0bbab2003d8e57b5396706d5fb5bbcbc020b0c2ea2d5a701dd"
     },
     "docs/PUBLICATION.md": {
       "mode": "0644",
@@ -78,7 +78,7 @@
     },
     "scripts/bootstrap_debian.py": {
       "mode": "0755",
-      "sha256": "3dae21e0f4e7e2542ad900d3e7833a6142af0dccabba64418e89bb2d74bec8b1"
+      "sha256": "c1d016b934498a734a5651fa58d7a9f7d8c6bd8075babbac56ad56d4f14a3071"
     },
     "scripts/check_publication.py": {
       "mode": "0644",
@@ -182,7 +182,7 @@
     },
     "scripts/prune_test_releases.py": {
       "mode": "0644",
-      "sha256": "22f3d268633c2379ced42b3e6bb7a2f8e474d5f4caf59908b7d3d239c5813ca2"
+      "sha256": "f59ed48570529b56e17f97bb225eeb79673c5aa6a90c4ab31bb1a7966e5e97c2"
     },
     "scripts/raspberry_mirror.py": {
       "mode": "0755",
@@ -302,7 +302,7 @@
     },
     "tests/test_bootstrap_debian.py": {
       "mode": "0644",
-      "sha256": "ea639a64c03782c0f4549020016160e006136233bd1fd0395db8b5eea07bafb6"
+      "sha256": "35b8b9c8c7b28f64e18948b2e4a9e02f2248ff0032dfa0cc5caf83728e264da0"
     },
     "tests/test_check_publication.py": {
       "mode": "0644",
@@ -322,7 +322,7 @@
     },
     "tests/test_prune_test_releases.py": {
       "mode": "0644",
-      "sha256": "bb91427d19b3d418c4f4508f8c113a40a822153631377ce65ec47429ae8c4790"
+      "sha256": "4622347aab4d70f964aa5d4a267f6dfc357877b70877e5192f4559339bc6f596"
     },
     "tests/test_raspberry_mirror.py": {
       "mode": "0644",

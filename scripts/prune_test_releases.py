@@ -64,7 +64,9 @@ def candidates(base, target):
             if not link.is_symlink():
                 continue
             # Retain intermediate links too. Fail closed on unexpected layouts.
-            dest = Path(os.path.abspath(os.path.join(root, os.readlink(link))))
+            # A directory before ".." must exist even if normalization drops it.
+            dest = Path(os.readlink(link))
+            require(dest.is_absolute() and ".." not in dest.parts, "noncanonical venv link")
             require(dest.parent.parent == base and dest.name in ("venv", ".venv")
                     and dest.parent in releases | rollbacks and dest.resolve(strict=True).is_dir(),
                     "unexpected venv link")

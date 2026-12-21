@@ -112,10 +112,16 @@ def backup_path(project):
 
 def seed_local_settings(project):
     if credentials_file(project) is None:
+        retention = ""
+        if project == PROD_ROOT / "prod":
+            retention = (
+                "# После проверки отдельного архива USB можно включить лимит.\n"
+                "# REMINDER_BOT_PROD_BACKUP_KEEP=2\n"
+            )
         write_once(
             project / CREDENTIALS[0],
             "BOT_TOKEN=\nADMIN_TG_ID=\nGROUP_CHAT_ID=\nYANDEX_PUBLIC_URL=\n"
-            f"REMINDER_BOT_BACKUP_DIR={backup_path(project)}\n",
+            f"REMINDER_BOT_BACKUP_DIR={backup_path(project)}\n{retention}",
         )
     if not any((project / name).exists() or (project / name).is_symlink() for name in TEMPLATES):
         write_once(project / TEMPLATES[0], json.dumps(DEFAULT_TEMPLATES, ensure_ascii=False) + "\n")

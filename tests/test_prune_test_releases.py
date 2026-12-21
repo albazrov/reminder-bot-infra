@@ -28,6 +28,7 @@ class TestRotation(unittest.TestCase):
         (self.target / "venv").symlink_to(self.versions[0] / "venv")
         (self.rollbacks[-1] / "venv").symlink_to(self.versions[1] / "venv")
 
+    @unittest.skipIf(os.geteuid() == 0, "Очистка выполняется без root")
     @patch.object(cleanup, "active_pid", return_value="12")
     def test_preview_then_apply(self, pid):
         (self.base / "notes").mkdir()
@@ -51,6 +52,14 @@ class TestRotation(unittest.TestCase):
             marker.unlink()
         (self.base / "installed").write_text(self.versions[2].name)
         with self.assertRaises(RuntimeError):
+            cleanup.candidates(self.base, self.target)
+
+    def test_link_through_obsolete_directory_blocks_cleanup(self):
+        link = self.target / "venv"
+        link.unlink()
+        link.symlink_to(self.versions[2] / ".." / self.versions[0].name / "venv")
+        self.assertTrue(link.is_dir())
+        with self.assertRaisesRegex(RuntimeError, "noncanonical"):
             cleanup.candidates(self.base, self.target)
 
     def test_broken_rollback_blocks_cleanup(self):

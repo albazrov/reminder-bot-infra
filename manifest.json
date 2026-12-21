@@ -34,7 +34,7 @@
     },
     "docs/PROD_DEPLOY_DEBIAN.md": {
       "mode": "0644",
-      "sha256": "9c4b06141186e76d0dde9d700267b5a2cb3e9c662e130c2243583d160266b65c"
+      "sha256": "85a217677a8677e611d3a4edd1d01d6841c890a84707dc0b53c5be1117f7db50"
     },
     "docs/PUBLICATION.md": {
       "mode": "0644",
@@ -190,7 +190,7 @@
     },
     "scripts/refresh_prod_debian.py": {
       "mode": "0644",
-      "sha256": "12b18032b6246541cc6ffdb7926be294a57975b7da7e18a6a699ad2acbf47aed"
+      "sha256": "4f13211ba587d75942e9ea5a764af95714be8e5a5062fa0bd174640290784d44"
     },
     "scripts/refresh_test_debian.sh": {
       "mode": "0755",
@@ -314,7 +314,7 @@
     },
     "tests/test_prod_release.py": {
       "mode": "0644",
-      "sha256": "e6513e3887ccb435d4c3b4e4fb1d21d81d192dab6b89758b28be757f2934f023"
+      "sha256": "00a75f8cc9d3b5ba004b2454e824d8e85f4d416f121af13899bad4f78aa09264"
     },
     "tests/test_project_status_sync.py": {
       "mode": "0644",

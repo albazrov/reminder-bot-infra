@@ -18,6 +18,22 @@ class BootstrapDebianTest(unittest.TestCase):
         previous_umask = os.umask(0o077)
         self.addCleanup(os.umask, previous_umask)
 
+    def test_retention_example_only_for_new_debian_prod(self):
+        with patch.object(bootstrap, "PROD_ROOT", self.root):
+            for env in ("test", "prod"):
+                project = self.root / env
+                project.mkdir()
+                bootstrap.seed_local_settings(project)
+                config = project / bootstrap.CREDENTIALS[0]
+                lines = config.read_text().splitlines()
+                self.assertEqual("# REMINDER_BOT_PROD_BACKUP_KEEP=2" in lines, env == "prod")
+                self.assertFalse(any(line.startswith("REMINDER_BOT_PROD_BACKUP_KEEP=") for line in lines))
+                if env == "prod":
+                    self.assertIn(f"REMINDER_BOT_BACKUP_DIR={self.root}/backup/snapshots", lines)
+                    config.write_text("REMINDER_BOT_PROD_BACKUP_KEEP=5\n")
+                    bootstrap.seed_local_settings(project)
+                    self.assertEqual(config.read_text(), "REMINDER_BOT_PROD_BACKUP_KEEP=5\n")
+
     @staticmethod
     def release(environment, sha, destination):
         (destination / "requirements.txt").write_text("", encoding="utf-8")

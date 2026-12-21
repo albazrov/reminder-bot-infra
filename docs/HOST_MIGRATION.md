@@ -433,7 +433,7 @@ cat /mnt/external_data/reminder_bot/.test-deploy/installed
 
 ```bash
 sudo install -d -m 755 /usr/local/lib/reminderbot
-sudo install -m 755 scripts/test_release.py scripts/deploy_test.sh scripts/refresh_test_debian.sh scripts/prepare_test_start.py /usr/local/lib/reminderbot/
+sudo install -m 755 scripts/test_release.py scripts/deploy_test.sh scripts/prune_test_releases.py scripts/refresh_test_debian.sh scripts/prepare_test_start.py /usr/local/lib/reminderbot/
 sudo install -m 644 scripts/systemd/reminderbot-test.service scripts/systemd/reminderbot-test-deploy.service scripts/systemd/reminderbot-test-deploy.timer /etc/systemd/system/
 sudo systemctl daemon-reload
 sudo systemctl start reminderbot-test-deploy.service

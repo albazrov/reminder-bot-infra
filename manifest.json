@@ -10,7 +10,7 @@
     },
     "README.md": {
       "mode": "0644",
-      "sha256": "acb2c50cf437824b5d9c498ff3184fb8502fe50fabed0db73399ad011f2af8ae"
+      "sha256": "e71fdc2bee310b25711da24737d15e4124962437cf0f02a0b81222d49c73d403"
     },
     "config/site.example.json": {
       "mode": "0644",
@@ -18,11 +18,11 @@
     },
     "docs/DEBIAN_BOOTSTRAP_AND_PROD.md": {
       "mode": "0644",
-      "sha256": "e9f4b98814028c7362bb3e4d7a841a142553f9d752eb65baab6fa53cc59c03e0"
+      "sha256": "40d9e831a584fe254d48366d4ee7684b924d5904700de7479c3e12435771c03b"
     },
     "docs/HOST_MIGRATION.md": {
       "mode": "0644",
-      "sha256": "ac9859666d36cd99e161f9aeec16f3057f7efb030492537c8d7e757acb7af571"
+      "sha256": "fc81231ca052ffcdd8b5226eb2a302a5a124fc61150490aef86b16de024c463d"
     },
     "docs/ISSUE_TO_DEPLOY_PROCESS.html": {
       "mode": "0644",
@@ -34,7 +34,7 @@
     },
     "docs/PROD_DEPLOY_DEBIAN.md": {
       "mode": "0644",
-      "sha256": "9c4b06141186e76d0dde9d700267b5a2cb3e9c662e130c2243583d160266b65c"
+      "sha256": "18dd37742e7f8a0bbab2003d8e57b5396706d5fb5bbcbc020b0c2ea2d5a701dd"
     },
     "docs/PUBLICATION.md": {
       "mode": "0644",
@@ -78,7 +78,7 @@
     },
     "scripts/bootstrap_debian.py": {
       "mode": "0755",
-      "sha256": "26990b028db54a67656cb3637b130a6384a06ebfa2026aefeb6415bf1d1f3874"
+      "sha256": "c1d016b934498a734a5651fa58d7a9f7d8c6bd8075babbac56ad56d4f14a3071"
     },
     "scripts/check_publication.py": {
       "mode": "0644",
@@ -98,7 +98,7 @@
     },
     "scripts/configure_site.py": {
       "mode": "0644",
-      "sha256": "9d4d62525e2685b0110eb66ee2f39e38c9a55818917bfd49f647fa92e30f8e13"
+      "sha256": "e29adb7b84cd763fc0ece75d71da9d34497c3a8c13d0a730e447d29f86e26f73"
     },
     "scripts/copy_pilot_disk_guest.sh": {
       "mode": "0755",
@@ -180,17 +180,21 @@
       "mode": "0644",
       "sha256": "5eb71c64e14bbb818f1139f95e8edd346e592358fe7f80ad6609b1b8b2084b33"
     },
+    "scripts/prune_test_releases.py": {
+      "mode": "0644",
+      "sha256": "f59ed48570529b56e17f97bb225eeb79673c5aa6a90c4ab31bb1a7966e5e97c2"
+    },
     "scripts/raspberry_mirror.py": {
       "mode": "0755",
       "sha256": "c75fdbebac7a2c104040c29bd93aa8a2d3d9290c8b3dc9281d95024ba91be8da"
     },
     "scripts/refresh_prod_debian.py": {
       "mode": "0644",
-      "sha256": "12b18032b6246541cc6ffdb7926be294a57975b7da7e18a6a699ad2acbf47aed"
+      "sha256": "4f13211ba587d75942e9ea5a764af95714be8e5a5062fa0bd174640290784d44"
     },
     "scripts/refresh_test_debian.sh": {
       "mode": "0755",
-      "sha256": "0639e4c155e74eed3e1b7a42b992733a045846362220b384e30a84e1fbe11510"
+      "sha256": "f1d3c5a3d0b3cbb464564b12ee6ea99bc9234b8bda46f093324274ee1853c1ee"
     },
     "scripts/refresh_test_raspberry.sh": {
       "mode": "0755",
@@ -298,7 +302,7 @@
     },
     "tests/test_bootstrap_debian.py": {
       "mode": "0644",
-      "sha256": "ea639a64c03782c0f4549020016160e006136233bd1fd0395db8b5eea07bafb6"
+      "sha256": "35b8b9c8c7b28f64e18948b2e4a9e02f2248ff0032dfa0cc5caf83728e264da0"
     },
     "tests/test_check_publication.py": {
       "mode": "0644",
@@ -310,11 +314,15 @@
     },
     "tests/test_prod_release.py": {
       "mode": "0644",
-      "sha256": "e6513e3887ccb435d4c3b4e4fb1d21d81d192dab6b89758b28be757f2934f023"
+      "sha256": "00a75f8cc9d3b5ba004b2454e824d8e85f4d416f121af13899bad4f78aa09264"
     },
     "tests/test_project_status_sync.py": {
       "mode": "0644",
       "sha256": "a195747567c32b664af1bf5c08c4ab6801f8c76c0e90a187f2694915b388a745"
+    },
+    "tests/test_prune_test_releases.py": {
+      "mode": "0644",
+      "sha256": "4622347aab4d70f964aa5d4a267f6dfc357877b70877e5192f4559339bc6f596"
     },
     "tests/test_raspberry_mirror.py": {
       "mode": "0644",

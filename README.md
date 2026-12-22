@@ -47,11 +47,14 @@ bash scripts/run_isolated_issue.sh --help
 
 Для нового хоста с systemd и Python 3.10+ используйте
 [bootstrap](docs/DEBIAN_BOOTSTRAP_AND_PROD.md). Установка берёт точные SHA
-релизов из публичного репозитория приложения. Подготовленные службы
-остаются выключенными до отдельного запуска.
+релизов из публичного репозитория приложения. [Интерактивный мастер](docs/DEBIAN_BOOTSTRAP_AND_PROD.md#интерактивная-установка)
+проверяет хост и предлагает этапы подготовки, восстановления и запуска.
+Запуск каждой службы требует отдельного подтверждения. Прежние команды
+`bootstrap_debian.py` доступны для поэтапной установки.
 
 ```bash
-python3 scripts/bootstrap_debian.py --help
+# В каталоге payload на целевом хосте
+sha256sum -c SHA256SUMS && python3 -B scripts/install_wizard.py
 ```
 
 Код test устанавливается в `/srv/reminder_bot/test`, код prod — в

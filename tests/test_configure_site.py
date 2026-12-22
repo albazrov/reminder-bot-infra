@@ -73,6 +73,10 @@ class SiteTest(unittest.TestCase):
         self.assertIn("/srv/my_standby", contents["usb-backup/backup.py"])
         self.assertIn("/mnt/archive", contents["usb-backup/reminderbot-usb@.service"])
         self.assertIn("OnCalendar=*-*-* 12:45:00 UTC", contents["usb-backup/reminderbot-usb@.timer"])
+        self.assertIn("scripts/wizard_pi.py", contents)
+        help_text = subprocess.check_output(
+            [sys.executable, "-B", "scripts/install_wizard.py", "--help"], cwd=p, text=True)
+        self.assertIn("--audit", help_text)
         self.assertNotIn("scripts/install_test_updaters_admin.sh", contents)
         for line in contents["SHA256SUMS"].splitlines():
             checksum, name = line.split("  ")

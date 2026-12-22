@@ -25,6 +25,8 @@ PAYLOAD = (
     "mirror-data/reminderbot-data@.timer",
     "scripts/activate_raspberry_mirrors.py",
     "scripts/bootstrap_debian.py",
+    "scripts/install_wizard.py",
+    "scripts/wizard_pi.py",
     "scripts/compact_pilot_disks.py",
     "scripts/compact_pilot_disks_admin.sh",
     "scripts/copy_pilot_disk_guest.sh",

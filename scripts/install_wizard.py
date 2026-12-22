@@ -332,14 +332,26 @@ def interactive(directory):
     if mode == "0":
         return
     if mode == "7":
+        checked = False
         for env in BRANCH:
-            if status(service(env)) in ("inactive", "active"):
-                confirm(f"Проверить настройки {env} с правами пользователя службы?")
-                host.as_environment_user(env, "check")
-                if status(service(env)) == "active":
-                    host.require_stable_service(env, service(env))
-                else:
-                    print(env, "настроен, служба остановлена.")
+            unit = service(env)
+            before = status(unit)
+            if before == "absent":
+                continue
+            if before not in ("inactive", "active"):
+                raise RuntimeError(f"{unit} — {before}. Проверьте состояние службы.")
+            confirm(f"Проверить настройки {env} с правами пользователя службы?")
+            host.as_environment_user(env, "check")
+            after = status(unit)
+            if after != before:
+                raise RuntimeError(f"{unit} — состояние изменилось с {before} на {after}. Повторите проверку.")
+            if after == "active":
+                host.require_stable_service(env, unit)
+            else:
+                print(env, "настроен, служба остановлена.")
+            checked = True
+        if not checked:
+            raise RuntimeError("Службы test и prod на Debian не установлены.")
         return
     directory.mkdir(mode=0o700, exist_ok=True)
     info = directory.lstat()

@@ -10,7 +10,7 @@
     },
     "README.md": {
       "mode": "0644",
-      "sha256": "dda8222ce9ed7b1e1e9a0a27429fed49355c274071ae850542de16f7af01a527"
+      "sha256": "2e09ad59cb8cae8b60312c096b1777bf7ddff4885360ad327d9388d5a651de73"
     },
     "config/site.example.json": {
       "mode": "0644",
@@ -18,7 +18,7 @@
     },
     "docs/DEBIAN_BOOTSTRAP_AND_PROD.md": {
       "mode": "0644",
-      "sha256": "cca0d9df10dbc5295b58b8ebbe7278aadb3b929d0eddd0368481a94216728fe8"
+      "sha256": "83d34e89d99a64c1f2e5d3dfcf227066b54f993f086d0a98bcad2962b8bdf6ba"
     },
     "docs/HOST_MIGRATION.md": {
       "mode": "0644",
@@ -138,7 +138,7 @@
     },
     "scripts/install_wizard.py": {
       "mode": "0644",
-      "sha256": "59853effb6b22350378b128c224396e2b108d375a98316b1d94763da743121a5"
+      "sha256": "0d2cdc0df838e14394446f2bf58bff699024a3cb4b885e14dbe8226bb3c07cf7"
     },
     "scripts/lima-pilot-firewall/reminder-pilot-interface.pf.in": {
       "mode": "0644",
@@ -322,7 +322,7 @@
     },
     "tests/test_install_wizard.py": {
       "mode": "0644",
-      "sha256": "0d29ffd3464492ed86d81f8072d9129f2fa9595b2b8422d3aac3b57adaf6c25b"
+      "sha256": "9d1f68f5296bc1f67402c56b658691d673efaa81d698238ed2484cc764574e84"
     },
     "tests/test_prod_release.py": {
       "mode": "0644",

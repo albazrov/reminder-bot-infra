@@ -106,6 +106,26 @@ class WizardTest(unittest.TestCase):
         self.start_service.assert_not_called()
         self.install_system_files.assert_not_called()
 
+    def test_readiness_rejects_bad_state_before_check(self):
+        for state in ("unknown", "failed", "activating", "deactivating", "absent"):
+            with self.subTest(state=state), self.assertRaises(RuntimeError):
+                self.status.return_value = state
+                self.play("7")
+        self.as_environment_user.assert_not_called()
+
+    def test_readiness_rejects_state_change_during_check(self):
+        for state in ("unknown", "failed", "absent", "inactive"):
+            with self.subTest(state=state), self.assertRaisesRegex(RuntimeError, "изменилось"):
+                self.status.side_effect = ["active", state]
+                self.play("7", "да")
+        self.require_stable_service.assert_not_called()
+
+    def test_readiness_allows_inactive_prod_without_test(self):
+        self.status.side_effect = ["absent", "inactive", "inactive"]
+        self.play("7", "да")
+        self.as_environment_user.assert_called_once_with("prod", "check")
+        self.require_stable_service.assert_not_called()
+
     def test_not_a_snapshot(self):
         with self.assertRaises(RuntimeError):
             self.play("5", "2", "../other")

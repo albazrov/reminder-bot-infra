@@ -54,8 +54,7 @@ bash scripts/run_isolated_issue.sh --help
 
 ```bash
 # В каталоге payload на целевом хосте
-python3 -B scripts/install_wizard.py --audit
-python3 -B scripts/install_wizard.py
+sha256sum -c SHA256SUMS && python3 -B scripts/install_wizard.py
 ```
 
 Код test устанавливается в `/srv/reminder_bot/test`, код prod — в

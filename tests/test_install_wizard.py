@@ -1,3 +1,4 @@
+import fcntl
 import io
 import os
 from pathlib import Path
@@ -98,6 +99,17 @@ class WizardTest(unittest.TestCase):
         self.play("8", "да", "2")
         self.sudo.assert_not_called()
         self.start_service.assert_called_once()
+
+    def test_readiness_respects_running_plan_lock(self):
+        with (self.root / "lock").open("a") as owner:
+            fcntl.flock(owner, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            with self.assertRaisesRegex(RuntimeError, "Мастер уже запущен"):
+                self.play("7")
+        self.as_environment_user.assert_not_called()
+        self.assertFalse(self.state.exists())
+        self.play("7", "да", "да")
+        self.assertEqual(self.as_environment_user.call_count, 2)
+        self.assertFalse(self.state.exists())
 
     def test_readiness_does_not_start_or_install(self):
         self.status.return_value = "active"

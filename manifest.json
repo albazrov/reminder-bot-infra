@@ -138,7 +138,7 @@
     },
     "scripts/install_wizard.py": {
       "mode": "0644",
-      "sha256": "0d2cdc0df838e14394446f2bf58bff699024a3cb4b885e14dbe8226bb3c07cf7"
+      "sha256": "43896928a3c6664b81557acc2f93e14d37ee38aa091cb043b1ba36cbf36dce86"
     },
     "scripts/lima-pilot-firewall/reminder-pilot-interface.pf.in": {
       "mode": "0644",
@@ -322,7 +322,7 @@
     },
     "tests/test_install_wizard.py": {
       "mode": "0644",
-      "sha256": "9d1f68f5296bc1f67402c56b658691d673efaa81d698238ed2484cc764574e84"
+      "sha256": "3fc174398c807daad4313febd1082871d89b94e69a6b5ec6ec8079c28f687e20"
     },
     "tests/test_prod_release.py": {
       "mode": "0644",

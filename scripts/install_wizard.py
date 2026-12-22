@@ -327,38 +327,45 @@ class Wizard:
                 self.launch(env)
 
 
+def check_readiness():
+    checked = False
+    for env in BRANCH:
+        unit = service(env)
+        before = status(unit)
+        if before == "absent":
+            continue
+        if before not in ("inactive", "active"):
+            raise RuntimeError(f"{unit} — {before}. Проверьте состояние службы.")
+        confirm(f"Проверить настройки {env} с правами пользователя службы?")
+        host.as_environment_user(env, "check")
+        after = status(unit)
+        if after != before:
+            raise RuntimeError(f"{unit} — состояние изменилось с {before} на {after}. Повторите проверку.")
+        if after == "active":
+            host.require_stable_service(env, unit)
+        else:
+            print(env, "настроен, служба остановлена.")
+        checked = True
+    if not checked:
+        raise RuntimeError("Службы test и prod на Debian не установлены.")
+
+
 def interactive(directory):
     mode = choose(MENU + "\nВыбор: ", "012345678")
     if mode == "0":
-        return
-    if mode == "7":
-        checked = False
-        for env in BRANCH:
-            unit = service(env)
-            before = status(unit)
-            if before == "absent":
-                continue
-            if before not in ("inactive", "active"):
-                raise RuntimeError(f"{unit} — {before}. Проверьте состояние службы.")
-            confirm(f"Проверить настройки {env} с правами пользователя службы?")
-            host.as_environment_user(env, "check")
-            after = status(unit)
-            if after != before:
-                raise RuntimeError(f"{unit} — состояние изменилось с {before} на {after}. Повторите проверку.")
-            if after == "active":
-                host.require_stable_service(env, unit)
-            else:
-                print(env, "настроен, служба остановлена.")
-            checked = True
-        if not checked:
-            raise RuntimeError("Службы test и prod на Debian не установлены.")
         return
     directory.mkdir(mode=0o700, exist_ok=True)
     info = directory.lstat()
     if not stat.S_ISDIR(info.st_mode) or info.st_uid != os.getuid() or info.st_mode & 0o077:
         raise RuntimeError("Для отчётов нужен личный каталог с правами 0700.")
     with (directory / "lock").open("a") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise RuntimeError("Мастер уже запущен. Дождитесь окончания операции.") from None
+        if mode == "7":
+            check_readiness()
+            return
         path = directory / "session.json"
         if mode == "8":
             data = load(path)

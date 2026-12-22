@@ -10,7 +10,7 @@
     },
     "README.md": {
       "mode": "0644",
-      "sha256": "e71fdc2bee310b25711da24737d15e4124962437cf0f02a0b81222d49c73d403"
+      "sha256": "dda8222ce9ed7b1e1e9a0a27429fed49355c274071ae850542de16f7af01a527"
     },
     "config/site.example.json": {
       "mode": "0644",
@@ -18,7 +18,7 @@
     },
     "docs/DEBIAN_BOOTSTRAP_AND_PROD.md": {
       "mode": "0644",
-      "sha256": "40d9e831a584fe254d48366d4ee7684b924d5904700de7479c3e12435771c03b"
+      "sha256": "cca0d9df10dbc5295b58b8ebbe7278aadb3b929d0eddd0368481a94216728fe8"
     },
     "docs/HOST_MIGRATION.md": {
       "mode": "0644",
@@ -78,7 +78,7 @@
     },
     "scripts/bootstrap_debian.py": {
       "mode": "0755",
-      "sha256": "c1d016b934498a734a5651fa58d7a9f7d8c6bd8075babbac56ad56d4f14a3071"
+      "sha256": "707379299cddc6fb4d52b9938a5c403d1f653478a8f286815e79aa46059ee316"
     },
     "scripts/check_publication.py": {
       "mode": "0644",
@@ -98,7 +98,7 @@
     },
     "scripts/configure_site.py": {
       "mode": "0644",
-      "sha256": "e29adb7b84cd763fc0ece75d71da9d34497c3a8c13d0a730e447d29f86e26f73"
+      "sha256": "63810360bfe1cef0f54eb2de083c1f234e593e3abbe25c932282e012bc3e119d"
     },
     "scripts/copy_pilot_disk_guest.sh": {
       "mode": "0755",
@@ -136,6 +136,10 @@
       "mode": "0755",
       "sha256": "ddba13ef6e2e6536dae906577e4b12c9edc4f55254cc2316bcadda2bf714d310"
     },
+    "scripts/install_wizard.py": {
+      "mode": "0644",
+      "sha256": "59853effb6b22350378b128c224396e2b108d375a98316b1d94763da743121a5"
+    },
     "scripts/lima-pilot-firewall/reminder-pilot-interface.pf.in": {
       "mode": "0644",
       "sha256": "f649a1d2e0e711956a9c811233c59810d212b3e35c35667d68bf81ac69a7588a"
@@ -166,7 +170,7 @@
     },
     "scripts/prepare_host.sh": {
       "mode": "0755",
-      "sha256": "4a5c9175d747c49714d6c858fdea345e92d2730c38e8c238f7de70b4913c807c"
+      "sha256": "685ee89979bdc128eee6dddcc9a843c9984008818a9642db7e748a0bf2ed56d1"
     },
     "scripts/prepare_pilot_qemu_guest.sh": {
       "mode": "0755",
@@ -296,6 +300,10 @@
       "mode": "0644",
       "sha256": "5a68cebecca388f81ed9568e754a56d1724336e60add1971954c3cd960835df0"
     },
+    "scripts/wizard_pi.py": {
+      "mode": "0644",
+      "sha256": "9964a5d79af6eb6a1e38acb2adef88fdcdfd81e51cfea38f7f315a5fe31f92d5"
+    },
     "tests/test_activate_raspberry_mirrors.py": {
       "mode": "0644",
       "sha256": "af269311426862093f9185cd598c22417de44040ac4e99a6895a866d885cfaea"
@@ -310,7 +318,11 @@
     },
     "tests/test_configure_site.py": {
       "mode": "0644",
-      "sha256": "6139277837f0845f01ab4c205a9042c19500f323b05566acda31ecc9c7a49045"
+      "sha256": "2d94e8a83115e94add666efd65e92f154cb23f6ba83ad2225c74db2968665157"
+    },
+    "tests/test_install_wizard.py": {
+      "mode": "0644",
+      "sha256": "0d29ffd3464492ed86d81f8072d9129f2fa9595b2b8422d3aac3b57adaf6c25b"
     },
     "tests/test_prod_release.py": {
       "mode": "0644",
@@ -339,6 +351,10 @@
     "tests/test_test_release.py": {
       "mode": "0644",
       "sha256": "4528c30a8728ae4df2b1799791b74be8edb82f05168c6d6c83b29d684c6175f3"
+    },
+    "tests/test_wizard_pi.py": {
+      "mode": "0644",
+      "sha256": "9ebde6b2c552350b7d50b9a335dda601f32755eef84246828be7285639184675"
     },
     "usb-backup/README.md": {
       "mode": "0644",

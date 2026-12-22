@@ -241,16 +241,21 @@ def install_directory(path, owner, mode):
     sudo("/usr/bin/install", "-d", "-m", mode, "-o", owner.pw_name, "-g", str(owner.pw_gid), path)
 
 
-def install_system_files():
+def install_system_files(environments=("test", "prod")):
+    if not environments or not set(environments) <= ACCOUNTS.keys():
+        raise ValueError("Выберите test или prod")
+    units = [name for name in UNITS if any(name.startswith(f"reminderbot-{env}") for env in environments)]
     sources = [SCRIPTS / name for name in BOOTSTRAP_ASSETS]
-    sources += [SCRIPTS / "systemd" / name for name in UNITS]
+    sources += [SCRIPTS / "systemd" / name for name in units]
     for source in sources:
         if source.is_symlink() or not source.is_file():
             raise RuntimeError(f"В комплекте отсутствует обычный файл: {source}")
     root = pwd.getpwnam("root")
-    install_directory(SERVER_ROOT, root, "755")
+    if "test" in environments:
+        install_directory(SERVER_ROOT, root, "755")
     install_directory(LIBRARY, root, "755")
-    for environment, name in ACCOUNTS.items():
+    for environment in environments:
+        name = ACCOUNTS[environment]
         project = project_path(SERVER_ROOT, environment)
         home = Path("/var/lib/reminderbot-prod") if environment == "prod" else project
         try:
@@ -278,7 +283,7 @@ def install_system_files():
         install_directory(service_runtime(environment), account, "700")
     for filename in BOOTSTRAP_ASSETS:
         install_once(SCRIPTS / filename, LIBRARY / filename, "755")
-    for filename in UNITS:
+    for filename in units:
         install_once(SCRIPTS / "systemd" / filename, Path("/etc/systemd/system") / filename, "644")
     sudo("/usr/bin/systemctl", "daemon-reload")
     print("Системные файлы установлены. Сервисы и таймер включаются отдельно.", flush=True)

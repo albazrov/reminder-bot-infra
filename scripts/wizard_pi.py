@@ -14,7 +14,7 @@ SYSTEMD = Path("/run/systemd/system")
 SUDO = Path("/usr/bin/sudo")
 TEMPLATES = ("reminderbot-mirror@.service", "reminderbot-mirror-sync@.service",
              "reminderbot-mirror-sync@.timer")
-PACKAGES = ("python3-venv", "util-linux", "git", "passwd", "ca-certificates", "fonts-dejavu-core")
+PACKAGES = ("python3-venv", "util-linux", "git", "passwd", "ca-certificates", "fonts-dejavu-core", "fonts-croscore")
 ENVS = ("test", "prod")
 
 # Публикуем только полностью записанный файл. link откажет, если имя уже занято.

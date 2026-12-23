@@ -31,6 +31,7 @@ MENU = """
 6  Резервный Raspberry Pi
 7  Проверить готовность установленной системы
 8  Продолжить прерванную установку
+9  Настроить HTTPS и веб-журнал установленного бота
 0  Выход"""
 STATE = Path.home() / ".reminderbot-installer"
 TIMER = "reminderbot-test-deploy.timer"
@@ -108,6 +109,12 @@ def audit():
                      "reminderbot-mirror@test.service", "reminderbot-mirror@prod.service"):
             print(unit, status(unit))
     missing = [c for c in ("git", "curl", "rsync", "tar", "flock") if not shutil.which(c)]
+    for package, files in (
+        ("fonts-dejavu-core", ("DejaVuSans.ttf", "DejaVuSans-Bold.ttf")),
+        ("fonts-croscore", ("Arimo-Regular.ttf", "Arimo-Bold.ttf", "Arimo-Italic.ttf", "Arimo-BoldItalic.ttf")),
+    ):
+        if not all(any(Path("/usr/share/fonts").rglob(name)) for name in files):
+            missing.append(package)
     if missing:
         print("Потребуется установка пакетов:", ", ".join(missing))
     if sys.platform.startswith("linux"):
@@ -351,7 +358,7 @@ def check_readiness():
 
 
 def interactive(directory):
-    mode = choose(MENU + "\nВыбор: ", "012345678")
+    mode = choose(MENU + "\nВыбор: ", tuple("0123456789"))
     if mode == "0":
         return
     directory.mkdir(mode=0o700, exist_ok=True)
@@ -363,6 +370,20 @@ def interactive(directory):
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
             raise RuntimeError("Мастер уже запущен. Дождитесь окончания операции.") from None
+        if mode == "9":
+            env = {"1": "test", "2": "prod"}[choose("1 — test, 2 — prod: ", ("1", "2"))]
+            if status(service(env)) != "active":
+                raise RuntimeError("Сначала запустите выбранного бота.")
+            address = input("Публичный IPv4 или DNS-имя без схемы и пути: ").strip()
+            if not address or address.startswith("-"):
+                raise Pause
+            port = choose("Откройте TCP 80 и выбранный HTTPS-порт (443 или 8443): ", ("443", "8443"))
+            confirm(f"Настроить {env} на {address}:{port}, установить nginx, snapd и Certbot, "
+                    "принять условия Let's Encrypt и перезапустить выбранного бота если в окружении процесса нет нужного URL?",
+                    "HTTPS " + env)
+            host.sudo("/usr/bin/python3", "-IB", host.SCRIPTS / "install_report_https.py",
+                      env, address, "--https-port", port)
+            return
         if mode == "7":
             check_readiness()
             return
@@ -409,11 +430,11 @@ def main():
         os.umask(0o077)
         interactive(STATE)
     except (Pause, EOFError, KeyboardInterrupt):
-        print("\nОстановлено. Для продолжения сохранённого плана выберите 8.")
+        print("\nОстановлено. Для HTTPS повторите пункт 9. Для сохранённого плана выберите 8.")
         return 2
     except (OSError, ValueError, KeyError, RuntimeError, subprocess.SubprocessError) as exc:
         print("Установка остановлена.", exc if isinstance(exc, RuntimeError) else type(exc).__name__,
-              "Проверьте последний этап и выберите 8 для продолжения.", file=sys.stderr)
+              "Для HTTPS повторите пункт 9. Для сохранённого плана выберите 8.", file=sys.stderr)
         return 1
     return 0
 

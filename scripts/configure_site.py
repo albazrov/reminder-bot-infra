@@ -26,6 +26,8 @@ PAYLOAD = (
     "scripts/activate_raspberry_mirrors.py",
     "scripts/bootstrap_debian.py",
     "scripts/install_wizard.py",
+    "scripts/install_report_https.py",
+    "docs/REPORT_HTTPS.md",
     "scripts/wizard_pi.py",
     "scripts/compact_pilot_disks.py",
     "scripts/compact_pilot_disks_admin.sh",

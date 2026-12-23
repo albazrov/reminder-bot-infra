@@ -144,7 +144,7 @@ case "${1:-}" in
     packages)
         [[ $# == 1 ]] || die 'packages не принимает аргументы.'
         command -v apt-get >/dev/null || die 'Для этой ОС установите пакеты из сценария вручную.'
-        packages=(nano git rsync curl ca-certificates python3 python3-venv cron util-linux tar coreutils fonts-dejavu-core)
+        packages=(nano git rsync curl ca-certificates python3 python3-venv cron util-linux tar coreutils fonts-dejavu-core fonts-croscore)
         if [[ $EUID == 0 ]]; then
             apt-get update
             apt-get install "${packages[@]}"

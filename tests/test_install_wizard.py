@@ -35,6 +35,22 @@ class WizardTest(unittest.TestCase):
         with patch("builtins.input", side_effect=answers):
             w.interactive(self.root)
 
+    def test_https_is_separate_and_requires_confirmation(self):
+        self.status.return_value = "active"
+        with self.assertRaises(w.Pause):
+            self.play("9", "2", "example.org", "8443", "")
+        self.sudo.assert_not_called()
+        self.play("9", "2", "example.org", "8443", "HTTPS prod")
+        self.sudo.assert_called_once_with("/usr/bin/python3", "-IB", w.host.SCRIPTS / "install_report_https.py",
+                                          "prod", "example.org", "--https-port", "8443")
+        self.assertFalse(self.state.exists())
+        self.start_service.assert_not_called()
+
+    def test_https_inactive_refused(self):
+        with self.assertRaisesRegex(RuntimeError, "Сначала запустите"):
+            self.play("9", "1")
+        self.sudo.assert_not_called()
+
     def test_isolated_prod(self):
         self.status.side_effect = lambda unit: "absent" if unit == w.service("test") else "inactive"
         self.play("3", "да", "да", "да", "2", "да", "ЗАПУСТИТЬ prod", "да", "1", "да")

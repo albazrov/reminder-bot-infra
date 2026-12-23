@@ -289,7 +289,38 @@ def install_system_files(environments=("test", "prod")):
     print("Системные файлы установлены. Сервисы и таймер включаются отдельно.", flush=True)
 
 
+def check_png(environment):
+    # This check must work even when the installed bootstrap predates PNG support.
+    project = project_path(SERVER_ROOT, environment)
+    probe = """
+import sys
+sys.path.insert(0, sys.argv[1])
+from bot.schedule_png import _font, render_month_png
+try:
+    from PIL import ImageFont
+    for variant in ("Regular", "Bold", "Italic", "BoldItalic"):
+        ImageFont.truetype(f"Arimo-{variant}.ttf", 14)
+    for bold in (False, True):
+        _font(14, bold)
+    render_month_png("Проверка", [("График", 1)], [(["01.01"], [["Служение"]])])
+except (OSError, RuntimeError, ValueError):
+    raise SystemExit(42)
+
+"""
+    result = subprocess.run(
+        ["sudo", "-u", ACCOUNTS[environment], "-H", "--", project / "venv/bin/python",
+         "-IB", "-c", probe, project],
+        capture_output=True, timeout=30,
+    )
+    if result.returncode == 42:
+        raise RuntimeError(f"{environment}: не удалось создать PNG. Проверьте системные шрифты "
+                           "fonts-croscore, fonts-dejavu-core и доступ к ним от имени службы.")
+    result.check_returncode()
+
+
 def as_environment_user(environment, command, *args):
+    if command == "check":
+        check_png(environment)
     run("sudo", "-u", ACCOUNTS[environment], "-H", "--", "/usr/bin/python3",
         LIBRARY / "bootstrap_debian.py", command, environment, *args)
 

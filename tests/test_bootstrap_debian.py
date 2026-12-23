@@ -18,6 +18,17 @@ class BootstrapDebianTest(unittest.TestCase):
         previous_umask = os.umask(0o077)
         self.addCleanup(os.umask, previous_umask)
 
+    def test_readiness_probes_fonts_even_with_old_installed_bootstrap(self):
+        with patch.object(bootstrap.subprocess, "run") as process:
+            process.return_value.returncode = 42
+            with self.assertRaisesRegex(RuntimeError, "fonts-croscore"):
+                bootstrap.as_environment_user("prod", "check")
+            process.assert_called_once()
+            args = process.call_args.args[0]
+            self.assertEqual(args[2], "reminderbot-prod")
+            self.assertIn("Arimo-", args[-2])
+            self.assertIn("render_month_png", args[-2])
+
     def test_retention_example_only_for_new_debian_prod(self):
         with patch.object(bootstrap, "PROD_ROOT", self.root):
             for env in ("test", "prod"):

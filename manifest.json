@@ -46,7 +46,7 @@
     },
     "docs/REPORT_HTTPS.md": {
       "mode": "0644",
-      "sha256": "475ad4f69b4ad5092810d4d57c4c3e7aa58c36f90ae6d8452b136316c9af0733"
+      "sha256": "6ff7c8beacf71d628443f5cb60b76fff08b59b0abdf99c5422589653eba8967f"
     },
     "docs/SITE_CONFIG.md": {
       "mode": "0644",
@@ -138,7 +138,7 @@
     },
     "scripts/install_report_https.py": {
       "mode": "0644",
-      "sha256": "59d5b9b21c7ad5fd8ed3f045cba173a62d09c89ab6bbab6ce201f4d65f20a295"
+      "sha256": "3c25a9ec66619bb47a1b4f7fae3d1818ff7fbd298afd3948fcde0c3d86f6797b"
     },
     "scripts/install_test_updaters_admin.sh": {
       "mode": "0755",

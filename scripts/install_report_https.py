@@ -75,7 +75,7 @@ def proxy(name, port, backend):
     location / {{ return 404; }}
     location ^~ /reports/ {{
         error_log /dev/null;
-        client_max_body_size 1k;
+        client_max_body_size 128k;
         proxy_pass http://127.0.0.1:{backend};
         proxy_set_header Host $host;
         proxy_set_header Connection "";
